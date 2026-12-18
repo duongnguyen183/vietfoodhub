@@ -1,0 +1,80 @@
+/* R16.2.3 — Minimal editorial navigation. Keep the desktop switch in its existing flex position. */
+.site-header .mobile-nav-language { display: contents; }
+.site-header .mobile-nav-language__label { display: none; }
+@media (max-width: 700px) {
+  body .site-header, body.vfh-atlas-body .site-header,
+  body .site-header.is-scrolled, body.vfh-atlas-body .site-header.is-scrolled {
+    position: sticky; z-index: 1000; padding: 0; background: #211814;
+    border: 0; border-bottom: 1px solid #594638; box-shadow: none;
+  }
+  body .site-header .nav-shell, body.vfh-atlas-body .site-header .nav-shell,
+  body .site-header.is-scrolled .nav-shell, body.vfh-atlas-body .site-header.is-scrolled .nav-shell {
+    width: calc(100% - 32px); max-width: none; height: 63px; min-height: 63px;
+    padding: 0; margin: 0 auto; gap: 12px; border: 0; border-radius: 0;
+    background: transparent; box-shadow: none; backdrop-filter: none; transition: none;
+  }
+  body .site-header .brand--logo, body.vfh-atlas-body .site-header .brand--logo {
+    width: clamp(145px, 48vw, 190px); height: auto;
+  }
+  body .site-header .mobile-menu-toggle {
+    display: grid; flex: 0 0 48px; min-width: 44px; min-height: 44px;
+  }
+  body .site-header .mobile-menu-toggle span:not(.screen-reader-text) { background: #f4ede3; }
+  /* Static icon geometry, not animation: keep the close icon even with reduced motion. */
+  body .site-header .mobile-menu-toggle[aria-expanded="true"] span:nth-of-type(2) { transform: translateY(7px) rotate(45deg) !important; }
+  body .site-header .mobile-menu-toggle[aria-expanded="true"] span:nth-of-type(3) { opacity: 0; }
+  body .site-header .mobile-menu-toggle[aria-expanded="true"] span:nth-of-type(4) { transform: translateY(-7px) rotate(-45deg) !important; }
+  body .site-header .main-nav, body.vfh-atlas-body .site-header .main-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 2px;
+    padding: 12px 16px 18px; margin: 0; color: #f4ede3; font-size: 15px;
+    background: #29221e; border: 1px solid #594638; border-radius: 0 0 16px 16px;
+    box-shadow: 0 12px 24px #0d080766; max-height: calc(100dvh - 112px); overflow: auto;
+  }
+  body .site-header .main-nav.is-open, body.vfh-atlas-body .site-header .main-nav.is-open { display: flex; }
+  body .site-header .main-nav > a, body.vfh-atlas-body .site-header .main-nav > a {
+    display: flex; align-items: center; flex-shrink: 0; min-height: 44px;
+    padding: 8px 12px; border: 0;
+    color: #f4ede3; font-size: 15px; font-weight: 400; text-decoration: none;
+  }
+  body .site-header .main-nav > a::after { display: none; }
+  body .site-header .main-nav > a:hover { color: #e4b18d; }
+  body .site-header .main-nav > a:is([aria-current="page"], .is-section-current),
+  body.vfh-atlas-body .site-header .main-nav > a[aria-current="page"] {
+    display: flex; color: #e4b18d; font-weight: 600;
+  }
+  body .site-header .mobile-nav-language {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 8px 12px; flex-shrink: 0; margin: 8px 12px 0; padding-top: 12px;
+    border-top: 1px solid #594638;
+  }
+  body .site-header .mobile-nav-language__label {
+    display: block; color: #bfae9c; font-size: 12px; font-weight: 400;
+  }
+  body .site-header .mobile-nav-language > .lang-switch {
+    margin: 0;
+    flex-shrink: 0;
+  }
+  body .site-header .lang-switch {
+    background: #35251e;
+    border-color: #715443;
+  }
+  body .site-header .lang-switch a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+  }
+  body .site-header .lang-switch a:not(.is-current) { color: #ead6c4; }
+  body .site-header .lang-switch .is-current, body .site-header .lang-switch a:hover {
+    background: #ac523a;
+    color: #fff;
+  }
+  body .site-header :is(a,button):focus-visible {
+    outline: 2px solid #f3bf86;
+    outline-offset: 2px;
+  }
+  body .site-header .main-nav > a:focus-visible { outline-offset: -3px; }
+}

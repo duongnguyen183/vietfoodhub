@@ -1,0 +1,1294 @@
+/* VietFoodHub R12.3 — Signature Recipes Hero x Editorial Cookbook.
+ * Archive-scoped, mobile-first photography/cutout treatment. No WP data changes.
+ */
+.vfh-recipes {
+  --r-ink: #29221e;
+  --r-accent: #ac523a;
+  --r-accent-deep: #813b29;
+  --r-paper: #fcf9f4;
+  --r-cream: #f5eee5;
+  --r-line: #e7dacd;
+  --r-muted: #675446;
+  --r-serif: "Noto Serif", Cambria, "Times New Roman", serif;
+  background: var(--r-paper);
+  color: var(--r-ink);
+  padding-bottom: clamp(64px, 7vw, 104px);
+  font-kerning: normal;
+}
+.vfh-recipes :is(h1,h2,h3) {
+  font-family: var(--r-serif);
+  font-synthesis: none;
+  font-kerning: normal;
+  letter-spacing: -.027em;
+  line-height: 1.24;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.vfh-recipes :is(a,button,select,input):focus-visible {
+  outline: 3px solid #aa5239;
+  outline-offset: 3px;
+}
+.vfh-recipes-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: #92432d; font-size: 12px; font-weight: 750;
+  line-height: 1.5; letter-spacing: .11em; text-transform: uppercase;
+}
+.vfh-recipes-eyebrow::before {
+  content: "";
+  width: 21px;
+  height: 1px;
+  background: var(--r-accent);
+}
+
+/* R12.3 — The Vietnamese Kitchen Signature Hero (balanced, contained composition).
+   Kept separate from the manually selected Featured Recipe in the catalog. */
+.vfh-recipes-intro {
+  position: relative;
+  background: linear-gradient(118deg,#f3eae0 0%,#fbf7f1 68%,#f7eee5 100%);
+  border-bottom: 1px solid #e9dccc;
+}
+.vfh-recipes-intro__inner {
+  display: grid;
+  grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr);
+  grid-template-rows: minmax(0,1fr) auto;
+  align-items: center;
+  column-gap: clamp(14px,3.8vw,54px);
+  row-gap: 7px;
+  min-height: 388px;
+  padding-block: clamp(28px,3.5vw,43px);
+}
+.vfh-recipes-intro__copy {
+  grid-column:1;
+  grid-row:1;
+  align-self:end;
+  min-width:0;
+}
+.vfh-recipes-intro__copy h1 {
+  max-width: 11.8em; margin: 13px 0 12px;
+  font-size: clamp(39px,4.15vw,60px); line-height:1.16;
+  font-weight:550; letter-spacing:-.038em;
+}
+.vfh-recipes-intro__copy h1 em {
+  color:var(--r-accent);
+  font-weight:450;
+  font-style:italic;
+}
+.vfh-recipes-intro__copy > p {
+  margin:0; max-width:48ch; font-size:15px; line-height:1.65; color:#604e41;
+}
+.vfh-recipes-intro__explore {
+  grid-column:1; grid-row:2; align-self:start; justify-self:start;
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:12px; min-height:44px; padding:10px 18px;
+  border-radius:999px; background:var(--r-accent); color:#fff;
+  font-size:13px; line-height:1.35; font-weight:750;
+  text-decoration:none; transition:background .2s ease, transform .2s ease;
+}
+.vfh-recipes-intro__explore:hover {
+  color:#fff;
+  background:#813b29;
+  transform:translateY(-1px);
+}
+.vfh-recipes-intro__explore span {
+  font-size:19px;
+  line-height:1;
+}
+.vfh-recipes-signature {
+  grid-column:2; grid-row:1 / span 2;
+  width:100%; height:314px; position:relative; min-width:0;
+  isolation:isolate; pointer-events:none;
+}
+.vfh-recipes-signature__dish {
+  position:absolute; display:block; min-width:0; min-height:0;
+}
+/* Slot sizes and positions define optical balance without transforms. The image
+   itself fills each positioned slot with contain, so transparent dish cutouts
+   stay inside the composition and never overlap the CTA's grid row. */
+/* Asymmetric cluster: primary pho ~17% wider, secondary dishes ~13% wider.
+   Bottom/top safe inset and contained image padding protect the Hero border. */
+.vfh-recipes-signature__dish--pho {
+  left:19%;
+  top:4%;
+  width:65%;
+  height:90%;
+  z-index:3;
+}
+.vfh-recipes-signature__dish--hue {
+  right:1%;
+  top:2%;
+  width:44%;
+  height:61%;
+  z-index:2;
+}
+.vfh-recipes-signature__dish--com {
+  left:1%;
+  bottom:4%;
+  width:44%;
+  height:61%;
+  z-index:4;
+}
+.vfh-recipes-signature__img {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  max-width:100%; max-height:100%; min-width:0; min-height:0;
+  box-sizing:border-box; padding:3px 4px 10px;
+  object-fit:contain; object-position:center;
+  filter:drop-shadow(0 6px 6px rgba(66,44,32,.11));
+  pointer-events:none;
+}
+/* When one or two curated images are absent, redistribute only available art. */
+.vfh-recipes-signature--count-1 .vfh-recipes-signature__dish {
+  left:14%; right:auto; top:0; bottom:auto; width:72%; height:100%;
+}
+.vfh-recipes-signature--count-2 .vfh-recipes-signature__dish--pho {
+  left:9%;
+  top:4%;
+  width:65%;
+  height:92%;
+}
+.vfh-recipes-signature--count-2 .vfh-recipes-signature__dish--hue,
+.vfh-recipes-signature--count-2 .vfh-recipes-signature__dish--com {
+  right:0;
+  left:auto;
+  top:20%;
+  bottom:auto;
+  width:49%;
+  height:65%;
+}
+.vfh-recipes-signature--empty {
+  display:grid;
+  place-items:center;
+}
+.vfh-recipes-signature__empty-mark {
+  font:550 clamp(34px,5vw,68px)/1 var(--r-serif);
+  letter-spacing:.13em; color:rgba(172,82,58,.22); user-select:none;
+}
+/* A fixed Hero on every archive state; one H1 always lives there. */
+.vfh-recipes-catalog {
+  padding-top:clamp(36px,4vw,55px);
+  scroll-margin-top:16px;
+}
+body.admin-bar .vfh-recipes-catalog { scroll-margin-top:42px; }
+.vfh-recipes-catalog__heading {
+  display:flex; align-items:end; justify-content:space-between;
+  gap:18px 40px; padding-bottom:20px; margin-bottom:22px;
+  border-bottom:1px solid var(--r-line);
+}
+.vfh-recipes-catalog__heading h2 {
+  margin:7px 0 0; font-weight:550; font-size:clamp(29px,3vw,40px);
+}
+.vfh-recipes-catalog__heading p {
+  max-width:330px; margin:0 0 3px; font-size:14px; line-height:1.58;
+  color:var(--r-muted);
+}
+/* Editorial Featured Recipe: selected manually for VI and EN; separate from Hero. */
+.vfh-recipes-pick {
+  margin:0 0 28px;
+  border:1px solid #e7d7c7;
+  border-radius:16px;
+  background:#fffdf9;
+  overflow:hidden;
+}
+.vfh-recipes-pick__link {
+  display:grid;
+  grid-template-columns:minmax(165px,230px) minmax(0,1fr);
+  min-height:160px;
+  color:inherit;
+}
+.vfh-recipes-pick__media {
+  position:relative;
+  display:block;
+  overflow:hidden;
+  min-height:160px;
+  background:#ede1d3;
+}
+.vfh-recipes-pick__img {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:12px;
+  filter:drop-shadow(0 9px 9px rgba(63,38,24,.13));
+}
+.vfh-recipes-pick__media.vfh-recipes-media--photo .vfh-recipes-pick__img {
+  object-fit:cover;
+  padding:0;
+  filter:none;
+}
+.vfh-recipes-pick__copy {
+  display:flex;
+  flex-direction:column;
+  align-items:start;
+  justify-content:center;
+  min-width:0;
+  padding:20px clamp(22px,3vw,38px);
+}
+.vfh-recipes-pick__eyebrow {
+  color:#934831;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.09em;
+}
+.vfh-recipes-pick h3 {
+  margin:7px 0 5px;
+  font-size:clamp(22px,2vw,29px);
+  line-height:1.24;
+}
+.vfh-recipes-pick p {
+  margin:0;
+  font-size:13px;
+  color:#756053;
+  line-height:1.5;
+}
+.vfh-recipes-pick__action {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:13px;
+  padding-bottom:3px;
+  color:#853b29;
+  border-bottom:1px solid #d0a18a;
+  font-size:13px;
+  font-weight:750;
+}
+.vfh-recipes-pick__link:hover .vfh-recipes-pick__action {
+  color:#58271b;
+  border-color:currentColor;
+}
+.vfh-recipes-pick__link:focus-visible {
+  outline:3px solid #ac523a;
+  outline-offset:-4px;
+}
+
+/* One GET form shared by default, featured, filtered and page-2 states. */
+.vfh-recipes-toolbar {
+  display: flex; align-items: stretch; flex-wrap: wrap;
+  gap: 10px; margin: 0 0 13px;
+}
+.vfh-recipes-toolbar__search {
+  min-width: 0; flex: 1 1 285px; min-height: 48px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 14px; border: 1px solid #d9c8b9;
+  border-radius: 10px; background: #fffdfb;
+}
+.vfh-recipes-toolbar__glass {
+  color: #996b56;
+  font-size: 23px;
+  line-height: 1;
+  transform: rotate(-12deg);
+}
+.vfh-recipes-toolbar__search input {
+  width: 100%; min-width: 0; height: 46px; background: transparent;
+  border: 0; color: #392920; font-size: 15px; outline: 0;
+}
+.vfh-recipes-toolbar__search input::placeholder {
+  color: #776457;
+  opacity: 1;
+}
+.vfh-recipes-toolbar__search input:focus-visible { outline: 0; }
+.vfh-recipes-toolbar__search:focus-within {
+  border-color: var(--r-accent);
+  box-shadow: 0 0 0 3px rgba(172,82,58,.13);
+}
+.vfh-recipes-toolbar__region,
+.vfh-recipes-toolbar__sort {
+  flex: 0 1 195px;
+  min-width: 150px;
+}
+.vfh-recipes-toolbar select {
+  appearance: none; width: 100%; min-width: 0; height: 48px;
+  padding: 0 37px 0 13px;
+  border-radius: 10px; border: 1px solid #c9b5a5;
+  color: #392920; font-size: 14px; cursor: pointer;
+  background: #fffdfb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='m2 3 6 6 6-6' fill='none' stroke='%235c4537' stroke-width='1.8'/%3E%3C/svg%3E") right 12px center/16px 12px no-repeat;
+}
+.vfh-recipes-toolbar__submit {
+  min-height: 48px; border: 1px solid var(--r-accent); border-radius: 10px;
+  background: var(--r-accent); color: #fff;
+  padding: 0 22px; font-size: 14px; font-weight: 750;
+}
+.vfh-recipes-toolbar__submit:hover { background: #843d29; }
+.vfh-recipes-toolbar__clear {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
+  color: #8c402c; font-size: 14px; text-decoration: underline; text-underline-offset: 4px;
+}
+.vfh-recipes-catalog__count {
+  color: #6c5647;
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+/* Food-first, vertical editorial cards. Three columns on wide desktops. */
+.vfh-recipes-list {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+}
+.vfh-recipes-item {
+  min-width: 0; background: #fffdf9; overflow: hidden;
+  border: 1px solid #e7d9cb; border-radius: 15px;
+  box-shadow: 0 15px 29px -29px rgba(69,40,26,.4);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.vfh-recipes-item:hover {
+  border-color: #c99981;
+  box-shadow: 0 19px 34px -28px rgba(69,40,26,.48);
+  transform: translateY(-2px);
+}
+.vfh-recipes-item__link {
+  display: flex; flex-direction: column; height: 100%; min-width: 0;
+  color: inherit;
+}
+.vfh-recipes-item__media {
+  display: block; position: relative; width: 100%;
+  aspect-ratio: 5/4; overflow: hidden; flex: 0 0 auto;
+  background: #efe6db;
+}
+.vfh-recipes-item__media.vfh-recipes-media--cutout { background: #eee3d6; }
+.vfh-recipes-item__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; object-fit: contain; object-position: center;
+  padding: 9px;
+  filter: drop-shadow(0 11px 9px rgba(63,38,24,.12));
+  transition: transform .3s ease;
+}
+.vfh-recipes-item__media.vfh-recipes-media--photo .vfh-recipes-item__img {
+  object-fit: cover;
+  padding: 0;
+  filter: none;
+}
+.vfh-recipes-item:hover .vfh-recipes-item__img { transform: scale(1.025); }
+.vfh-recipes-item__content {
+  min-width: 0; flex: 1; padding: 19px 20px 20px;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.vfh-recipes-item__region {
+  color: #91402d; font-size: 11px; font-weight: 750;
+  line-height: 1.5; letter-spacing: .05em; margin-bottom: 7px;
+}
+.vfh-recipes-item h3 {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  overflow: hidden; font-size: clamp(19px,1.65vw,23px);
+  font-weight: 550; line-height: 1.35; margin: 0;
+}
+.vfh-recipes-item__subtitle {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; font-size: 13px; line-height: 1.45;
+  color: #786155; margin-top: 7px;
+}
+.vfh-recipes-item__bottom {
+  display: flex; flex-direction: column; align-items: flex-start;
+  width: 100%; gap: 10px; margin-top: auto; padding-top: 17px;
+}
+.vfh-recipes-item__meta {
+  width: 100%; display: flex; align-items: center; gap: 7px 16px;
+  flex-wrap: wrap; border-top: 1px solid #eaded2;
+  padding-top: 12px; font-size: 13px; color: #604e43;
+}
+.vfh-recipes-item__time,
+.vfh-recipes-item__servings {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.vfh-recipes-item__time::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  background: currentColor;
+  opacity: .75;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' stroke='black' stroke-width='2.2' fill='none'/%3E%3Cpath d='M12 7v5l3 2' stroke='black' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.vfh-recipes-item__servings::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  background: currentColor;
+  opacity: .75;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='9' cy='8' r='3' stroke='black' stroke-width='2' fill='none'/%3E%3Cpath d='M3 20c0-8 12-8 12 0' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M17 6c5 1 5 7 1 8m-1 2c3 0 5 2 5 4' stroke='black' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.vfh-recipes-item__action {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #873b28; font-size: 13px; font-weight: 750;
+  border-bottom: 1px solid #d6a18c; padding-bottom: 2px;
+}
+.vfh-recipes-item:hover .vfh-recipes-item__action {
+  color: #5c291b;
+  border-color: currentColor;
+}
+.vfh-recipes-item__link:focus-visible {
+  outline: 3px solid var(--r-accent);
+  outline-offset: -4px;
+}
+
+/* Empty and pagination states. */
+.vfh-recipes-empty {
+  padding: clamp(28px,5vw,52px); text-align: center;
+  background: #fffaf5; border: 1px dashed #d5bead;
+  border-radius: 15px; color: #675143;
+}
+.vfh-recipes-empty p {
+  font-size: 16px;
+  max-width: 540px;
+  margin: 0 auto 15px;
+}
+.vfh-recipes-empty a {
+  color: #803a29;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.vfh-recipes-pagination { margin: 45px 0 0; }
+.vfh-recipes-pagination ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.vfh-recipes-pagination :is(a,.current,.dots) {
+  display: inline-flex; justify-content: center; align-items: center;
+  min-width: 44px; min-height: 44px; padding: 8px 12px;
+  border: 1px solid #ddc6b5; border-radius: 9px;
+  background: #fffdf9; color: #704b3a; font-size: 13px; font-weight: 700;
+}
+.vfh-recipes-pagination .current {
+  color: #fff;
+  background: var(--r-accent);
+  border-color: var(--r-accent);
+}
+.vfh-recipes-pagination a:hover {
+  border-color: #b45b42;
+  background: #f5e9de;
+}
+
+/* Recipe grid and toolbar retain R12 behavior. */
+@media (max-width:1159px) {
+  .vfh-recipes-list {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+  }
+  .vfh-recipes-toolbar__region,.vfh-recipes-toolbar__sort { flex:1 1 165px; }
+}
+@media (max-width:699px) {
+  .vfh-recipes-toolbar__search { flex:1 1 100%; }
+  .vfh-recipes-toolbar__region,.vfh-recipes-toolbar__sort {
+    min-width:0;
+    flex:1 1 calc(50% - 5px);
+  }
+  .vfh-recipes-toolbar select {
+    font-size:13px;
+    padding-left:10px;
+    padding-right:29px;
+    background-position:right 8px center;
+  }
+  .vfh-recipes-toolbar__submit { width:100%; }
+  .vfh-recipes-toolbar__clear {
+    width:100%;
+    justify-content:center;
+  }
+  .vfh-recipes-list {
+    grid-template-columns:minmax(0,1fr);
+    gap:16px;
+  }
+  .vfh-recipes-item__media { aspect-ratio:5/3; }
+  .vfh-recipes-item__content { padding:17px 17px 19px; }
+  .vfh-recipes-item h3 { font-size:clamp(20px,5.3vw,23px); }
+  .vfh-recipes-item__bottom { padding-top:15px; }
+  .vfh-recipes-catalog__count { margin-bottom:16px; }
+}
+@media (max-width:350px) {
+  .vfh-recipes-toolbar select { font-size:12px; }
+  .vfh-recipes-item__media { aspect-ratio:1.5; }
+}
+/* Compact laptops and tablets preserve the signature split without clipping. */
+@media (max-width:1159px) {
+  .vfh-recipes-intro__inner {
+    min-height:365px;
+    column-gap:22px;
+  }
+  .vfh-recipes-intro__copy h1 { font-size:clamp(36px,4.65vw,51px); }
+  .vfh-recipes-signature { height:284px; }
+}
+@media (max-width:850px) {
+  .vfh-recipes-intro__inner {
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    min-height:345px;
+  }
+  .vfh-recipes-intro__copy h1 { font-size:clamp(32px,4.8vw,43px); }
+  .vfh-recipes-intro__copy > p {
+    font-size:14px;
+    line-height:1.55;
+  }
+  .vfh-recipes-signature { height:244px; }
+  .vfh-recipes-catalog__heading p { max-width:265px; }
+}
+@media (max-width:699px) {
+  .vfh-recipes-intro__inner {
+    display:grid; grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto; row-gap:6px;
+    min-height:0; padding-block:18px 19px;
+  }
+  .vfh-recipes-intro__copy {
+    grid-column:1;
+    grid-row:1;
+  }
+  .vfh-recipes-intro__copy h1 {
+    max-width:18ch;
+    font-size:clamp(30px,8.35vw,37px);
+    line-height:1.16;
+    margin:6px 0 6px;
+  }
+  .vfh-recipes-intro__copy > p {
+    max-width:45ch;
+    font-size:13px;
+    line-height:1.52;
+  }
+  .vfh-recipes-eyebrow { font-size:11px; }
+  .vfh-recipes-signature {
+    grid-column:1; grid-row:2; height:clamp(158px,46vw,202px);
+  }
+  /* Mobile-specific composition: more food, less surrounding empty space. */
+  .vfh-recipes-signature__dish--pho {
+    left:18%;
+    top:9%;
+    width:66%;
+    height:91%;
+  }
+  .vfh-recipes-signature__dish--hue {
+    right:1%;
+    top:7%;
+    width:44%;
+    height:61%;
+  }
+  .vfh-recipes-signature__dish--com {
+    left:1%;
+    bottom:0;
+    width:44%;
+    height:61%;
+  }
+  .vfh-recipes-signature__img {
+    padding:1px 3px 5px;
+    filter:drop-shadow(0 4px 4px rgba(66,44,32,.1));
+  }
+  .vfh-recipes-intro__explore {
+    grid-column:1; grid-row:3; min-height:44px; margin-top:0;
+  }
+  .vfh-recipes-catalog {
+    padding-top:36px;
+    scroll-margin-top:12px;
+  }
+  body.admin-bar .vfh-recipes-catalog { scroll-margin-top:52px; }
+  .vfh-recipes-catalog__heading {
+    flex-direction:column;
+    align-items:start;
+    gap:7px;
+    padding-bottom:15px;
+    margin-bottom:18px;
+  }
+  .vfh-recipes-catalog__heading h2 {
+    font-size:28px;
+    margin-top:5px;
+  }
+  .vfh-recipes-catalog__heading p {
+    max-width:none;
+    font-size:13px;
+  }
+  .vfh-recipes-pick { margin-bottom:20px; }
+  .vfh-recipes-pick__link {
+    grid-template-columns:minmax(110px,36%) minmax(0,1fr);
+    min-height:145px;
+  }
+  .vfh-recipes-pick__media { min-height:145px; }
+  .vfh-recipes-pick__copy { padding:14px; }
+  .vfh-recipes-pick h3 { font-size:18px; }
+  .vfh-recipes-pick__eyebrow { font-size:10px; }
+  .vfh-recipes-pick__action { margin-top:9px; }
+}
+@media (max-width:350px) {
+  .vfh-recipes-intro__inner {
+    padding-block:16px 17px;
+    row-gap:6px;
+  }
+  .vfh-recipes-intro__copy h1 { font-size:30px; }
+  .vfh-recipes-intro__copy > p { font-size:12.5px; }
+  .vfh-recipes-signature { height:158px; }
+  .vfh-recipes-pick__link { grid-template-columns:1fr; }
+  .vfh-recipes-pick__media {
+    height:140px;
+    min-height:0;
+  }
+  .vfh-recipes-catalog__heading h2 { font-size:25px; }
+}
+/* Root html already provides 84px scroll-padding-top in the shared header CSS.
+   These *additional* margins cover the remaining WP admin-bar difference. */
+@media (min-width:600px) and (max-width:782px) {
+  body.admin-bar .vfh-recipes-catalog { scroll-margin-top:52px; }
+}
+@media (max-width:599px) {
+  body.admin-bar .vfh-recipes-catalog { scroll-margin-top:12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vfh-recipes-intro__explore { transition:none; }
+  .vfh-recipes-intro__explore:hover { transform:none; }
+}
+
+@media(prefers-reduced-motion:reduce){
+ .vfh-recipes :is(.vfh-recipes-item,.vfh-recipes-item__img){transition:none}
+ .vfh-recipes-item:hover,.vfh-recipes-item:hover .vfh-recipes-item__img{transform:none}
+}
+
+/* R15.6 — Optional client-side reveal. Native HTML always exposes all 12 recipes
+   until JS enhances the page. Desktop never hides cards. */
+.vfh-recipes-list > .vfh-recipes-item[hidden],
+.vfh-recipes .vfh-recipes-more[hidden] { display: none !important; }
+.vfh-recipes-more {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; margin: 22px auto 0; padding: 10px 22px;
+  border: 1px solid #ac523a; border-radius: 9px;
+  background: #fffdf9; color: #813b29;
+  font-size: 14px; line-height: 1.35; font-weight: 750;
+  text-align: center; cursor: pointer;
+}
+.vfh-recipes-more:hover {
+  background: #f4e8df;
+  border-color: #813b29;
+}
+.vfh-recipes-item__subtitle {
+  color: #594639;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.vfh-recipes-item__region {
+  color: #783521;
+  font-size: 12px;
+}
+.vfh-recipes-item__meta {
+  color: #534135;
+  font-size: 14px;
+}
+.vfh-recipes-catalog__count {
+  color: #564438;
+  font-size: 14px;
+}
+.vfh-recipes-catalog__heading p { color: #584638; }
+.vfh-recipes-item__link:focus-visible {
+  outline: 3px solid #91402d; outline-offset: -4px;
+}
+@media (max-width: 699px) {
+  .vfh-recipes-list { gap: 12px; }
+  .vfh-recipes-item__media { aspect-ratio: 5 / 2.75; }
+  .vfh-recipes-item__media.vfh-recipes-media--photo { aspect-ratio: 5 / 3; }
+  .vfh-recipes-item__content { padding: 14px 16px 15px; }
+  .vfh-recipes-item__region { margin-bottom: 5px; }
+  .vfh-recipes-item__subtitle {
+    margin-top: 5px;
+    line-height: 1.55;
+  }
+  .vfh-recipes-item__bottom {
+    gap: 6px;
+    padding-top: 9px;
+  }
+  .vfh-recipes-item__meta {
+    gap: 6px 12px;
+    padding-top: 8px;
+  }
+  /* Each recipe card is already one large link: increase the visible CTA's
+     affordance without nesting a second, overlapping link. */
+  .vfh-recipes-item__action {
+    min-height: 44px; padding: 10px 0;
+    font-size: 14px; line-height: 1.4;
+  }
+  .vfh-recipes-catalog__heading p { font-size: 14px; }
+  .vfh-recipes-intro__copy > p { font-size: 14px; }
+  .vfh-recipes-more:not([hidden]) { display: flex; }
+}
+@media (max-width: 350px) {
+  .vfh-recipes-item__media { aspect-ratio: 5 / 3; }
+}
+
+/* R16.2.2 — quiet card CTA, keeping the existing single whole-card link. */
+.vfh-recipes .vfh-recipes-item__action {
+  border: 0;
+  text-decoration: none;
+  color: #873b28;
+}
+.vfh-recipes .vfh-recipes-item:hover .vfh-recipes-item__action { color: #5c291b; }
+
+/* R16.4.3 — Reserve the initial compact list before its footer script runs.
+   The runtime commits native hidden and aria-expanded, then removes this gate.
+   Without the bootstrap, all server-rendered cards remain available. */
+@media (max-width: 699px) {
+  .vfh-recipes[data-vfh-layout-pending] .vfh-recipes-list > .vfh-recipes-item:nth-child(n+7) { display: none; }
+}
+/* The approved bilingual Hero uses two title lines on phones. A fallback
+   font can fit the VI title on one line, then Noto Serif needs two. Reserve
+   that line box without constraining longer Polylang copy or zoomed text. */
+@media (max-width: 699px) {
+  .vfh-recipes-intro__copy h1 { min-block-size: 2lh; }
+  .vfh-recipes[data-vfh-layout-pending] .vfh-recipes-list:has(> .vfh-recipes-item:nth-child(7)) + .vfh-recipes-more[hidden] {
+    display: flex !important; visibility: hidden;
+  }
+}
+/* At the smallest tested width both default descriptions need three lines
+   after the real Noto Sans loads. Use a minimum, not a fixed height. */
+@media (max-width: 330px) {
+  .vfh-recipes-intro__copy > p { min-block-size: 3lh; }
+}
+
+/* R17.15 — Modern Editorial × SaaS UX, scoped to the Recipes archive.
+   Preserve the signature artwork resolver, Featured selection, query and disclosure. */
+.vfh-recipes { --r-paper:#f7f3eb; --r-cream:#eee6da; --r-line:#d9cbb9; --r-muted:#594639; padding-bottom:clamp(40px,5vw,72px); }
+.vfh-recipes .vfh-recipes-intro {
+  background:radial-gradient(ellipse at 74% 50%,#432d23 0%,#29221e 68%);
+  color:#f7f3eb;
+  border:0;
+}
+.vfh-recipes .vfh-recipes-intro__inner { row-gap:14px; }
+.vfh-recipes .vfh-recipes-intro__copy .vfh-recipes-eyebrow { color:#edb18d; }
+.vfh-recipes .vfh-recipes-intro__copy h1 { color:#f7f3eb; }
+.vfh-recipes .vfh-recipes-intro__copy h1 em { color:#e3a083; }
+.vfh-recipes .vfh-recipes-intro__copy > p { color:#e8d7c8; }
+.vfh-recipes .vfh-recipes-intro__explore {
+  background:#f7f0e4;
+  color:#29221e;
+  border-radius:6px;
+  min-height:48px;
+  transform:none;
+}
+.vfh-recipes .vfh-recipes-intro__explore:hover {
+  background:#fffaf2;
+  color:#29221e;
+  transform:none;
+}
+.vfh-recipes .vfh-recipes-intro__explore:focus-visible { outline-color:#f7e2c9; }
+.vfh-recipes .vfh-recipes-signature__dish--pho {
+  left:auto;
+  right:0;
+  top:5%;
+  width:65%;
+  height:90%;
+  z-index:4;
+}
+.vfh-recipes .vfh-recipes-signature__dish--hue {
+  left:3%;
+  right:auto;
+  top:0;
+  width:44%;
+  height:61%;
+  z-index:2;
+}
+.vfh-recipes .vfh-recipes-signature__dish--com {
+  left:1%;
+  bottom:0;
+  width:44%;
+  height:61%;
+  z-index:3;
+}
+.vfh-recipes .vfh-recipes-signature--count-1 .vfh-recipes-signature__dish {
+  left:14%;
+  right:auto;
+  top:0;
+  bottom:auto;
+  width:72%;
+  height:100%;
+}
+.vfh-recipes .vfh-recipes-signature--count-2 .vfh-recipes-signature__dish:first-child {
+  left:0;
+  right:auto;
+  top:3%;
+  bottom:auto;
+  width:60%;
+  height:94%;
+}
+.vfh-recipes .vfh-recipes-signature--count-2 .vfh-recipes-signature__dish:last-child {
+  left:auto;
+  right:0;
+  top:18%;
+  bottom:auto;
+  width:49%;
+  height:75%;
+}
+.vfh-recipes .vfh-recipes-signature__img { filter:drop-shadow(0 7px 7px #140d0955); }
+.vfh-recipes .vfh-recipes-signature__empty-mark { color:#dfb69b; }
+.vfh-recipes .vfh-recipes-catalog__heading {
+  border:0;
+  padding-bottom:0;
+  margin-bottom:16px;
+}
+.vfh-recipes .vfh-recipes-catalog__heading h2 { font-size:clamp(28px,3vw,40px); }
+.vfh-recipes .vfh-recipes-toolbar {
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  align-items:center;
+  gap:10px 24px;
+  margin-bottom:12px;
+}
+.vfh-recipes-toolbar__search-group {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px;
+  min-width:0;
+}
+.vfh-recipes .vfh-recipes-toolbar__search {
+  border-radius:6px;
+  min-height:48px;
+}
+.vfh-recipes .vfh-recipes-toolbar__submit {
+  width:auto;
+  border-radius:6px;
+  background:#91402d;
+  border-color:#91402d;
+  padding-inline:16px;
+}
+.vfh-recipes .vfh-recipes-toolbar__submit:hover { background:#6f3020; }
+.vfh-recipes .vfh-recipes-toolbar__region {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+  min-width:0;
+  border:0;
+  padding:0;
+  margin:0;
+}
+.vfh-recipes .vfh-recipes-toolbar__region-button {
+  min-width:0;
+  min-height:44px;
+  padding:5px 6px;
+  border:1px solid #cbbbad;
+  border-radius:999px;
+  background:transparent;
+  color:#42352c;
+  font:inherit;
+  font-size:13px;
+  font-weight:650;
+  line-height:1.2;
+  cursor:pointer;
+  overflow-wrap:anywhere;
+}
+.vfh-recipes .vfh-recipes-toolbar__region-button[aria-pressed="true"] {
+  background:#344c38;
+  color:#fff;
+  border-color:#344c38;
+}
+.vfh-recipes .vfh-recipes-toolbar__region-button:not([aria-pressed="true"]):hover {
+  background:#eee6da;
+  border-color:#a9816f;
+}
+.vfh-recipes-toolbar__short { display:none; }
+.vfh-recipes .vfh-recipes-toolbar__sort {
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  flex-wrap:wrap;
+}
+.vfh-recipes-toolbar__sort-label {
+  font-size:14px;
+  color:#594639;
+  font-weight:600;
+}
+.vfh-recipes .vfh-recipes-toolbar__sort select {
+  width:auto;
+  max-width:100%;
+  min-width:0;
+  border-radius:6px;
+  height:44px;
+  font-size:14px;
+}
+.vfh-recipes .vfh-recipes-toolbar__apply {
+  min-height:44px;
+  padding:6px 14px;
+  border:1px solid #a9816f;
+  border-radius:6px;
+  background:transparent;
+  color:#873b28;
+  font-size:14px;
+  font-weight:650;
+  cursor:pointer;
+}
+.vfh-recipes .vfh-recipes-toolbar__apply:hover { background:#eee6da; }
+.vfh-recipes .vfh-recipes-toolbar__clear {
+  grid-column:1 / -1;
+  width:auto;
+  justify-content:start;
+  padding:0;
+}
+.vfh-recipes .vfh-recipes-catalog__count {
+  border-top:1px solid var(--r-line);
+  padding-top:12px;
+  margin-bottom:24px;
+}
+/* Editorial Featured remains distinct, without nested borders or decorative lift. */
+.vfh-recipes .vfh-recipes-pick {
+  border:0;
+  border-radius:0;
+  background:transparent;
+  overflow:visible;
+  padding-bottom:24px;
+  border-bottom:1px solid var(--r-line);
+}
+.vfh-recipes .vfh-recipes-pick__media {
+  border-radius:8px;
+  background:#eee6da;
+}
+.vfh-recipes .vfh-recipes-pick__action {
+  border:0;
+  text-decoration:none;
+}
+.vfh-recipes .vfh-recipes-pick__link:hover .vfh-recipes-pick__action { text-decoration:underline; }
+.vfh-recipes .vfh-recipes-list { gap:clamp(20px,2.3vw,32px) clamp(14px,1.8vw,24px); }
+.vfh-recipes .vfh-recipes-item {
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+  transition:none;
+}
+.vfh-recipes .vfh-recipes-item:hover {
+  transform:none;
+  box-shadow:none;
+}
+.vfh-recipes .vfh-recipes-item__link {
+  display:block;
+  height:auto;
+}
+.vfh-recipes .vfh-recipes-item__media {
+  aspect-ratio:5/4;
+  border-radius:8px;
+  background:#eee6da;
+}
+.vfh-recipes .vfh-recipes-item__media.vfh-recipes-media--photo { aspect-ratio:5/4; }
+.vfh-recipes .vfh-recipes-item__img {
+  transition:none;
+  filter:drop-shadow(0 7px 7px #30231924);
+}
+.vfh-recipes .vfh-recipes-item__media.vfh-recipes-media--photo .vfh-recipes-item__img { filter:none; }
+.vfh-recipes .vfh-recipes-item:hover .vfh-recipes-item__img { transform:none; }
+.vfh-recipes .vfh-recipes-item__content {
+  display:flex;
+  gap:4px;
+  padding:10px 0 0;
+}
+.vfh-recipes .vfh-recipes-item__region {
+  letter-spacing:0;
+  font-size:13px;
+  margin:0;
+  font-weight:650;
+}
+.vfh-recipes .vfh-recipes-item h3 {
+  display:block;
+  -webkit-line-clamp:unset;
+  overflow:visible;
+  font-size:clamp(19px,1.65vw,23px);
+  line-height:1.32;
+  margin:0;
+}
+.vfh-recipes .vfh-recipes-item__subtitle {
+  display:block;
+  -webkit-line-clamp:unset;
+  overflow:visible;
+  margin:0;
+  font-size:14px;
+  line-height:1.45;
+}
+.vfh-recipes .vfh-recipes-item__bottom {
+  margin:0;
+  padding:4px 0 0;
+  gap:5px;
+}
+.vfh-recipes .vfh-recipes-item__meta {
+  border:0;
+  padding:0;
+  gap:6px 12px;
+}
+.vfh-recipes .vfh-recipes-item__action {
+  font-weight:650;
+  font-size:14px;
+  min-height:44px;
+  padding:4px 0;
+}
+.vfh-recipes .vfh-recipes-item:hover .vfh-recipes-item__action { text-decoration:underline; }
+.vfh-recipes .vfh-recipes-item__link:focus-visible,.vfh-recipes .vfh-recipes-pick__link:focus-visible { outline-offset:3px; }
+.vfh-recipes .vfh-recipes-more {
+  width:100%;
+  max-width:420px;
+  border-radius:9px;
+  border-color:#a9816f;
+}
+body.post-type-archive-vfh_recipe .site-footer.vfh-footer { padding-block:clamp(36px,4.5vw,64px) 20px; }
+body.post-type-archive-vfh_recipe .vfh-footer__brand p {
+  font-size:14px;
+  line-height:1.65;
+}
+body.post-type-archive-vfh_recipe .vfh-footer__links { gap:8px 22px; }
+body.post-type-archive-vfh_recipe :is(.vfh-footer__links,.vfh-footer__bottom) a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  font-size:14px;
+}
+body.post-type-archive-vfh_recipe .vfh-footer__bottom small {
+  font-size:13px;
+  color:#655346;
+}
+@media(max-width:900px) {
+  .vfh-recipes .vfh-recipes-toolbar {
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+  }
+}
+@media(max-width:699px) {
+  .vfh-recipes .vfh-recipes-intro__inner {
+    grid-template-rows:auto auto auto;
+    padding-block:28px 18px;
+    gap:12px;
+  }
+  .vfh-recipes .vfh-recipes-intro__explore { grid-row:2; }
+  .vfh-recipes .vfh-recipes-signature { grid-row:3; }
+  .vfh-recipes .vfh-recipes-intro__copy h1 { font-size:clamp(30px,8.35vw,37px); }
+  .vfh-recipes .vfh-recipes-toolbar__full { display:none; }
+  .vfh-recipes .vfh-recipes-toolbar__short { display:inline; }
+  .vfh-recipes .vfh-recipes-toolbar__region-button {
+    padding-inline:3px;
+    font-size:12px;
+  }
+  .vfh-recipes .vfh-recipes-toolbar__sort select { flex:1 1 100px; }
+  .vfh-recipes .vfh-recipes-toolbar__submit { padding-inline:12px; }
+  .vfh-recipes .vfh-recipes-list { gap:18px; }
+  /* Keep the previously approved single-column editorial recipe layout. */
+  .vfh-recipes .vfh-recipes-item__media { aspect-ratio:5/2.75; }
+  .vfh-recipes .vfh-recipes-item__media.vfh-recipes-media--photo { aspect-ratio:5/3; }
+  .vfh-recipes .vfh-recipes-item h3 { font-size:21px; }
+  .vfh-recipes .vfh-recipes-item__content { padding-top:10px; }
+  .vfh-recipes .vfh-recipes-item__action { padding:5px 0; }
+  body.post-type-archive-vfh_recipe .vfh-footer__links {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0 8px;
+  }
+  body.post-type-archive-vfh_recipe .vfh-footer__links a {
+    font-size:13px;
+    line-height:1.4;
+  }
+}
+@media(max-width:350px) {
+  .vfh-recipes .vfh-recipes-item__media { aspect-ratio:5/3; }
+  .vfh-recipes .vfh-recipes-toolbar__region { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body.post-type-archive-vfh_recipe .vfh-footer__links { grid-template-columns:minmax(0,1fr); }
+}
+
+/* R17.15.1 — Recipe discovery refinement, scoped to the Recipe archive. */
+.vfh-recipes .vfh-recipes-catalog__heading h2 em {
+  color:#ac523a;
+  font-weight:inherit;
+}
+.vfh-recipes .vfh-recipes-signature--count-3 .vfh-recipes-signature__dish--pho {
+  right:0;
+  top:0;
+  width:70%;
+  height:100%;
+}
+.vfh-recipes .vfh-recipes-signature--count-3 .vfh-recipes-signature__dish--hue {
+  left:5%;
+  top:0;
+  width:50%;
+  height:65%;
+}
+.vfh-recipes .vfh-recipes-signature--count-3 .vfh-recipes-signature__dish--com {
+  left:3%;
+  bottom:0;
+  width:50%;
+  height:65%;
+}
+.vfh-recipes .vfh-recipes-catalog__results-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+  flex-wrap:wrap;
+  border-top:1px solid var(--r-line);
+  padding-top:8px;
+  margin-bottom:22px;
+}
+.vfh-recipes .vfh-recipes-catalog__count {
+  flex:1 1 120px;
+  min-width:0;
+  border:0;
+  padding:0;
+  margin:0;
+  line-height:1.5;
+}
+.vfh-recipes-sort {
+  flex:0 1 auto;
+  max-width:100%;
+  margin:0;
+}
+.vfh-recipes-sort__details { position:relative; }
+.vfh-recipes-sort__details summary {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-height:44px;
+  padding:6px 10px;
+  list-style:none;
+  cursor:pointer;
+  color:#42352c;
+  border:1px solid #cbbbad;
+  border-radius:6px;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.35;
+}
+.vfh-recipes-sort__details summary::-webkit-details-marker { display:none; }
+.vfh-recipes-sort__icon { font-size:16px; }
+.vfh-recipes-sort__chevron {
+  width:7px;
+  height:7px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);
+  margin:0 2px 3px;
+  flex:none;
+}
+.vfh-recipes-sort__details[open] .vfh-recipes-sort__chevron {
+  transform:rotate(225deg);
+  margin-bottom:0;
+}
+.vfh-recipes-sort__options {
+  position:absolute;
+  z-index:5;
+  inset-inline-end:0;
+  top:calc(100% + 4px);
+  width:max-content;
+  max-width:min(240px,85vw);
+  padding:4px;
+  background:#fffdfa;
+  border:1px solid #cbbbad;
+  border-radius:6px;
+  box-shadow:0 8px 20px #29221e15;
+}
+.vfh-recipes-sort__options button {
+  display:block;
+  width:100%;
+  min-height:44px;
+  padding:7px 12px;
+  border:0;
+  border-radius:4px;
+  background:transparent;
+  color:#29221e;
+  text-align:start;
+  font:inherit;
+  font-size:14px;
+  cursor:pointer;
+}
+.vfh-recipes-sort__options button[aria-pressed="true"] {
+  color:#fff;
+  background:#344c38;
+}
+.vfh-recipes-sort__options button:not([aria-pressed="true"]):hover { background:#eee6da; }
+.vfh-recipes-sort :is(summary,button):focus-visible {
+  outline:3px solid #91402d;
+  outline-offset:2px;
+}
+.vfh-recipes .vfh-recipes-item__media,.vfh-recipes .vfh-recipes-item__media.vfh-recipes-media--photo { aspect-ratio:7/5; }
+.vfh-recipes .vfh-recipes-item__media.vfh-recipes-media--cutout .vfh-recipes-item__img { padding:3px; }
+.vfh-recipes .vfh-recipes-item__content { gap:5px; }
+.vfh-recipes .vfh-recipes-item__bottom {
+  padding-top:3px;
+  gap:3px;
+}
+.vfh-recipes .vfh-recipes-item__meta {
+  font-size:14px;
+  line-height:1.5;
+  gap:4px 12px;
+  font-variant-numeric:tabular-nums;
+}
+.vfh-recipes .vfh-recipes-item__meta :is(.vfh-recipes-item__time,.vfh-recipes-item__servings) { gap:5px; }
+.vfh-recipes .vfh-recipes-item__meta :is(.vfh-recipes-item__time,.vfh-recipes-item__servings)::before {
+  width:16px;
+  height:16px;
+  flex-basis:16px;
+  opacity:1;
+}
+.vfh-recipes .vfh-recipes-item__action {
+  min-height:0;
+  padding:3px 0;
+  border:0;
+  line-height:1.5;
+}
+.vfh-recipes .vfh-recipes-pagination { margin-top:32px; }
+.vfh-recipes .vfh-recipes-pagination :is(a,.current,.dots) {
+  min-height:44px;
+  min-width:44px;
+}
+@media(max-width:699px) {
+  .vfh-recipes .vfh-recipes-catalog__results-bar {
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .vfh-recipes .vfh-recipes-catalog__count { font-size:13px; }
+  .vfh-recipes-sort__details summary {
+    font-size:13px;
+    padding-inline:8px;
+  }
+  .vfh-recipes .vfh-recipes-list { gap:0; }
+  .vfh-recipes .vfh-recipes-item {
+    padding-block:14px;
+    border-bottom:1px solid var(--r-line);
+  }
+  .vfh-recipes .vfh-recipes-item:first-child { padding-top:0; }
+  .vfh-recipes .vfh-recipes-item__link {
+    display:grid;
+    grid-template-columns:minmax(0,34fr) minmax(0,66fr);
+    align-items:center;
+    gap:12px;
+  }
+  .vfh-recipes .vfh-recipes-item__media,.vfh-recipes .vfh-recipes-item__media.vfh-recipes-media--photo { aspect-ratio:1; }
+  .vfh-recipes .vfh-recipes-item__content {
+    padding:0;
+    gap:3px;
+  }
+  .vfh-recipes .vfh-recipes-item h3 {
+    font-size:clamp(17px,4.7vw,20px);
+    line-height:1.3;
+    overflow-wrap:anywhere;
+  }
+  .vfh-recipes .vfh-recipes-item__subtitle {
+    font-size:13px;
+    line-height:1.4;
+  }
+  .vfh-recipes .vfh-recipes-item__region { font-size:12px; }
+  .vfh-recipes .vfh-recipes-item__meta {
+    font-size:13px;
+    gap:3px 8px;
+  }
+  .vfh-recipes .vfh-recipes-item__action {
+    font-size:13px;
+    padding:2px 0;
+  }
+  .vfh-recipes .vfh-recipes-more {
+    display:flex;
+    margin-top:18px;
+  }
+  .vfh-recipes .vfh-recipes-pagination {
+    border-top:1px solid var(--r-line);
+    padding-top:20px;
+    margin-top:22px;
+  }
+}
+@media(max-width:350px) {
+  .vfh-recipes .vfh-recipes-item__link {
+    grid-template-columns:minmax(0,32fr) minmax(0,68fr);
+    gap:9px;
+  }
+  .vfh-recipes .vfh-recipes-catalog__count { flex-basis:100px; }
+}

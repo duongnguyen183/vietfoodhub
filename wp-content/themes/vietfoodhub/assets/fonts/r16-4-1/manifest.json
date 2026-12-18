@@ -1,0 +1,51 @@
+{
+    "source": "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400..800&family=Noto+Serif:ital,wght@0,400..800;1,400..800&display=swap",
+    "installed_at": "2026-11-25T02:32:17+00:00",
+    "files": {
+        "noto-sans-normal-vietnamese.woff2": {
+            "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aHdu2ui.woff2",
+            "sha256": "791e3f213c155a5b1f4bbe4cbf8e33f321cfb7f46248a5ed11077dc79209a63c",
+            "bytes": 14456
+        },
+        "noto-sans-normal-latin-ext.woff2": {
+            "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aDdu2ui.woff2",
+            "sha256": "6d5a79315528df191b9d86f97b0c4272a8b588fcb166773fe6588ac795de0613",
+            "bytes": 167960
+        },
+        "noto-sans-normal-latin.woff2": {
+            "url": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5a7duw.woff2",
+            "sha256": "51ca196f49a33e79e7870ff88ebd2829a3f627a51e7d690986618f0e7ad2b52d",
+            "bytes": 35820
+        },
+        "noto-serif-italic-vietnamese.woff2": {
+            "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6faw1J5X9T9RW6j9bNfFIMZhhWnFTyNZIQD1-_P3Dct-FG.woff2",
+            "sha256": "7b88e337afea323d51a3ec524b4da220f4913646eb590cab048feda319364390",
+            "bytes": 18348
+        },
+        "noto-serif-italic-latin-ext.woff2": {
+            "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6faw1J5X9T9RW6j9bNfFIMZhhWnFTyNZIQD1-_P3Hct-FG.woff2",
+            "sha256": "5119ea51adaf6d65c7e0f25b19c57c09704e351468239bda59dfa65aa4eeeb3c",
+            "bytes": 237820
+        },
+        "noto-serif-italic-latin.woff2": {
+            "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6faw1J5X9T9RW6j9bNfFIMZhhWnFTyNZIQD1-_P3_ctw.woff2",
+            "sha256": "a1a6ebee6d69b2628ac102f55cb447135643a5401ae92eb77f4e2c6888dfce22",
+            "bytes": 47936
+        },
+        "noto-serif-normal-vietnamese.woff2": {
+            "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf1D33Esw.woff2",
+            "sha256": "fb6a5ed734c2fbe39794a1e11ea075c70676ed82b8e8cd57c175ebbb4af805c1",
+            "bytes": 14704
+        },
+        "noto-serif-normal-latin-ext.woff2": {
+            "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf0D33Esw.woff2",
+            "sha256": "2654f8d1261a420fc81628122bee9d494b493227e3d7d9baa4238360b92b11d3",
+            "bytes": 186552
+        },
+        "noto-serif-normal-latin.woff2": {
+            "url": "https://fonts.gstatic.com/s/notoserif/v33/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf6D30.woff2",
+            "sha256": "46281456234014ceb2a79bff447245de0f76b8d803be0738972ed374c3206c5b",
+            "bytes": 36756
+        }
+    }
+}

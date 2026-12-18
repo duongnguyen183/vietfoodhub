@@ -1,0 +1,2156 @@
+/* Dish archive styles scoped to the collection page. */
+.vfh-dishes {
+  --dc-espresso: #251a15;
+  --dc-espresso-soft: #37241e;
+  --dc-terra: #ac523a;
+  --dc-copper: #d68a67;
+  --dc-ivory: #f6f0e5;
+  --dc-paper: #fbf7f1;
+  --dc-forest: #344c38;
+  --dc-ink: #29221e;
+  --dc-muted: #776c62;
+  --dc-serif: "Noto Serif", Georgia, "Times New Roman", serif;
+  background: var(--dc-paper);
+  color: var(--dc-ink);
+  overflow: hidden;
+}
+.vfh-dishes :is(a, button):focus-visible {
+  outline: 3px solid var(--dc-copper);
+  outline-offset: 5px;
+}
+.vfh-dishes :is(h1, h2, h3, h4) {
+  font-family: var(--dc-serif);
+  font-synthesis: none;
+}
+#vfh-flavor-collection { scroll-margin-top: calc(var(--vfh-dish-sticky-top, 72px) + 16px); }
+.vfh-dishes-eyebrow, .vfh-dishes-section-index {
+  display: inline-flex; align-items: center; gap: 12px;
+  font: 750 10px/1.6 var(--sans, sans-serif);
+  letter-spacing: .19em; text-transform: uppercase;
+}
+.vfh-dishes-eyebrow { color: #e4b18f; }
+.vfh-dishes-eyebrow__dash {
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: #d38a63;
+  flex: none;
+}
+.vfh-dishes-section-index { color: #9a563d; }
+/* HERO — same espresso/terracotta/ivory atmosphere as single Dish and the Atlas. */
+.vfh-dishes-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  color: var(--dc-ivory);
+  background: radial-gradient(ellipse at 73% 44%, #563529 0, #36231d 39%, #241913 84%);
+}
+.vfh-dishes-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(120deg, transparent 32%, rgba(199, 102, 65, .07) 76%, transparent);
+}
+.vfh-dishes-hero__grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: .26;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+}
+.vfh-dishes-hero__inner {
+  min-height: min(700px, 78svh); display: grid; grid-template-columns: minmax(0, 49%) minmax(0, 51%);
+  align-items: center; gap: 0; position: relative; padding-top: 44px; padding-bottom: 34px;
+}
+.vfh-dishes-hero__copy {
+  position: relative;
+  z-index: 4;
+  max-width: 660px;
+  padding: 38px 0 42px 9px;
+}
+.vfh-dishes-hero h1 {
+  font-size: clamp(51px, 5.7vw, 88px); line-height: 1.23; letter-spacing: -.025em;
+  font-weight: 520; margin: 30px 0 28px; text-wrap: balance;
+}
+.vfh-dishes-hero h1 span, .vfh-dishes-hero h1 em { display: block; }
+.vfh-dishes-hero h1 em {
+  color: #d78766;
+  font-weight: 460;
+  font-style: italic;
+  letter-spacing: -.018em;
+}
+.vfh-dishes-hero__copy > p {
+  color: #decabd;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.92;
+  max-width: 480px;
+  margin: 0 0 31px;
+}
+.vfh-dishes-hero__button {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 33px;
+  border: 1px solid #e9dbcb; padding: 14px 17px 14px 21px; min-width: 225px;
+  color: var(--dc-espresso) !important; background: #f5ede0; border-radius: 5px;
+  font-size: 12px; font-weight: 800; transition: background .25s, transform .25s;
+}
+.vfh-dishes-hero__button:hover {
+  background: #fffaf4;
+  transform: translateY(-3px);
+}
+.vfh-dishes-hero__button span {
+  color: var(--dc-terra);
+  font-size: 23px;
+  line-height: 1;
+}
+.vfh-dishes-hero__visual {
+  position: relative;
+  align-self: stretch;
+  min-height: 520px;
+  isolation: isolate;
+}
+.vfh-dishes-hero__orbit {
+  position: absolute; border: 1px solid rgba(213, 156, 120, .24); border-radius: 50%;
+  pointer-events: none; transform: rotate(-22deg); top: 12%; left: 11%; width: 82%; height: 77%;
+  box-shadow: inset 0 0 65px rgba(164, 90, 53, .045);
+}
+.vfh-dishes-hero__orbit--two {
+  top: 20%;
+  left: 19%;
+  width: 66%;
+  height: 61%;
+  border-color: rgba(221, 172, 137, .10);
+}
+.vfh-dishes-hero__ghost {
+  font: 700 clamp(62px, 10vw, 148px)/1 var(--dc-serif);
+  position: absolute; top: 43%; left: 9%; color: rgba(240, 210, 170, .07);
+  transform: rotate(-7deg); letter-spacing: -.09em; user-select: none; white-space: nowrap;
+}
+.vfh-dishes-hero__plate {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  z-index: 2;
+}
+.vfh-dishes-hero__plate img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 22px rgba(10, 6, 4, .44));
+  transition: transform .6s ease;
+}
+.vfh-dishes-hero__plate span {
+  position: relative; margin-top: -11px; padding: 7px 12px; white-space: nowrap;
+  font: 750 10px/1.4 var(--sans, sans-serif); letter-spacing: .15em; text-transform: uppercase;
+  background: #301e18bb; color: #e5c9b3; border: 1px solid #ba8b705e; border-radius: 30px;
+}
+.vfh-dishes-hero__plate--north {
+  width: 58%;
+  top: 2%;
+  left: 4%;
+  transform: rotate(-9deg);
+  z-index: 3;
+}
+.vfh-dishes-hero__plate--central {
+  width: 56%;
+  top: 27%;
+  right: 0%;
+  transform: rotate(9deg);
+  z-index: 4;
+}
+.vfh-dishes-hero__plate--south {
+  width: 48%;
+  bottom: 0%;
+  left: 5%;
+  transform: rotate(-7deg);
+  z-index: 5;
+}
+.vfh-dishes-hero__visual-note {
+  position: absolute; bottom: 6%; right: 2%; font-size: 9px; font-weight: 750;
+  letter-spacing: .17em; color: #b99e8b; writing-mode: vertical-rl;
+}
+.vfh-dishes-hero__foot {
+  position: relative; display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(240, 216, 194, .17); padding-top: 19px; padding-bottom: 22px;
+  color: #bda596; font-size: 9px; font-weight: 800; letter-spacing: .18em;
+}
+.vfh-dishes-hero__foot > span:first-child span {
+  color: #d17c58;
+  padding: 0 8px;
+}
+/* Three compact counters bridge the hero and cream catalog. */
+.vfh-dishes-facts {
+  background: #31221b;
+  color: #fff7ea;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.vfh-dishes-facts__inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.vfh-dishes-facts__inner > div {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 23px 30px;
+  border-right: 1px solid rgba(245, 222, 201, .13);
+}
+.vfh-dishes-facts__inner > div:first-child { padding-left: 0; }
+.vfh-dishes-facts__inner > div:last-child { border-right: 0; }
+.vfh-dishes-facts strong {
+  font: 500 36px/1 var(--dc-serif);
+  letter-spacing: -.05em;
+  color: #df9973;
+}
+.vfh-dishes-facts span {
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #d4c0b2;
+  font-weight: 750;
+}
+/* REGION COLLECTION */
+.vfh-dishes-collection {
+  padding: clamp(74px, 8vw, 128px) 0 95px;
+  background: var(--dc-paper);
+}
+.vfh-dishes-collection__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(280px, .68fr);
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 43px;
+}
+.vfh-dishes-collection__intro h2 {
+  margin: 19px 0 0; font-size: clamp(47px, 5.1vw, 77px);
+  font-weight: 520; letter-spacing: -.025em; line-height: 1.23;
+}
+.vfh-dishes-collection__intro h2 span, .vfh-dishes-collection__intro h2 em { display: block; }
+.vfh-dishes-collection__intro h2 em {
+  color: var(--dc-terra);
+  font-style: italic;
+  font-weight: 460;
+}
+.vfh-dishes-collection__intro > p {
+  color: #6c5b4d;
+  line-height: 1.9;
+  font-size: 15px;
+  max-width: 425px;
+  margin: 0 0 8px;
+}
+.vfh-dishes-filter__status {
+  color: #9c8b7b;
+  font-size: 11px;
+  margin: 13px 0 0;
+  font-weight: 600;
+}
+.vfh-dishes-region { margin: 52px 0 92px; }
+.vfh-dishes-region[hidden] { display: none !important; }
+.vfh-dishes-region__header {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  margin: 0 0 28px;
+}
+.vfh-dishes-region__number {
+  align-self: start;
+  padding-top: 10px;
+  font: 500 40px/1 var(--dc-serif);
+  color: var(--dc-terra);
+}
+.vfh-dishes-region__number span {
+  font: 700 10px var(--sans, sans-serif);
+  color: #ad9784;
+}
+.vfh-dishes-region__heading { min-width: 0; }
+.vfh-dishes-region__label {
+  color: #ae6049;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.vfh-dishes-region__heading h3 {
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1.2;
+  font-weight: 560;
+  letter-spacing: -.05em;
+  margin: 7px 0 7px;
+}
+.vfh-dishes-region__heading p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #7b6a5b;
+}
+.vfh-dishes-region__count {
+  align-self: center;
+  border: 1px solid #dfcbbb;
+  color: #88664e;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font: 650 17px var(--dc-serif);
+}
+.vfh-dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.vfh-dishes-card {
+  min-width: 0; display: flex; flex-direction: column; border-radius: 15px; overflow: hidden;
+  background: #fffdfa; color: var(--dc-ink); border: 1px solid #e7ddd0;
+  box-shadow: 0 15px 26px -26px #71503c66;
+  transition: transform .32s ease, box-shadow .32s ease, border-color .32s ease;
+}
+.vfh-dishes-card.is-published:hover {
+  border-color: #c49d82;
+  transform: translateY(-7px);
+  box-shadow: 0 23px 33px -24px #5e3c2966;
+}
+.vfh-dishes-card__art {
+  height: auto;
+  aspect-ratio: 1 / .95;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f0e6d6;
+}
+.vfh-dishes-card:nth-child(4n+2) .vfh-dishes-card__art { background: #ebe7d9; }
+.vfh-dishes-card:nth-child(4n+3) .vfh-dishes-card__art { background: #f4e8df; }
+.vfh-dishes-card:nth-child(4n+4) .vfh-dishes-card__art { background: #ece6dc; }
+.vfh-dishes-card__halo {
+  pointer-events: none;
+  position: absolute;
+  width: 76%;
+  aspect-ratio: 1;
+  border: 1px solid #b88d775e;
+  border-radius: 50%;
+  top: 8%;
+  left: 12%;
+  box-shadow: 0 0 0 28px #faf5ea25;
+}
+.vfh-dishes-card__art::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  width: 36%;
+  bottom: 12%;
+  left: 32%;
+  background: #b99e8d55;
+}
+.vfh-dishes-card__img {
+  width: 89%;
+  height: 89%;
+  position: relative;
+  z-index: 2;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 13px rgba(46, 30, 24, .23));
+  transition: transform .48s cubic-bezier(.22,1,.36,1);
+}
+.vfh-dishes-card.is-published:hover .vfh-dishes-card__img { transform: scale(1.075) translateY(-5px) rotate(-2deg); }
+.vfh-dishes-card__number {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 17px;
+  font: 520 15px/1 var(--dc-serif);
+  color: #9c7960;
+}
+.vfh-dishes-card__corner {
+  position: absolute;
+  z-index: 4;
+  top: 11px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff9f2d9;
+  color: #914d37;
+  font-size: 19px;
+  box-shadow: 0 3px 10px #5232221a;
+}
+.vfh-dishes-card.is-pending .vfh-dishes-card__corner {
+  color: #a38c7e;
+  font-size: 15px;
+  background: #ffffff83;
+}
+.vfh-dishes-card__body {
+  padding: 20px 19px 21px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 161px;
+}
+.vfh-dishes-card__place {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: #a26b50;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+.vfh-dishes-card h4 {
+  font: 570 clamp(18px, 1.57vw, 24px)/1.38 var(--dc-serif);
+  letter-spacing: -.035em;
+  margin: 9px 0 8px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.vfh-dishes-card__original {
+  margin: -2px 0 10px;
+  font-size: 11px;
+  color: #9b8776;
+}
+.vfh-dishes-card__action {
+  color: #928477;
+  margin-top: auto;
+  padding-top: 11px;
+  font-size: 10px;
+  font-weight: 780;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.vfh-dishes-card__action.is-ready { color: #975038; }
+.vfh-dishes-card__action span {
+  margin-left: 2px;
+  font-size: 14px;
+}
+.vfh-dishes-card.is-pending { background: #faf8f4; }
+.vfh-dishes-card.is-pending .vfh-dishes-card__img { opacity: .83; }
+/* Preserve published non-Atlas Dish articles (e.g. Bánh mì) rather than hiding them. */
+.vfh-dishes-extras {
+  padding: 82px 0 102px;
+  background: #ede4d8;
+  border-top: 1px solid #e0d5c8;
+}
+.vfh-dishes-extras__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+  margin: 15px 0 30px;
+}
+.vfh-dishes-extras__heading h2 {
+  font-size: clamp(32px, 4vw, 55px);
+  font-weight: 530;
+  margin: 0;
+}
+.vfh-dishes-extras__heading p {
+  max-width: 370px;
+  margin: 0;
+  font-size: 13px;
+  color: #766659;
+  line-height: 1.7;
+}
+.vfh-dishes-extras__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.vfh-dishes-extras__grid .dish-card { border-radius: 15px; }
+.vfh-dishes-extras__grid .dish-card__image { aspect-ratio: 1.58; }
+.vfh-dishes-extras__grid .dish-card__body { padding: 21px; }
+/* Close by reconnecting the collection to the immersive Atlas homepage. */
+.vfh-dishes-closer {
+  background: #344c38;
+  color: #f6eee0;
+  padding: 68px 0;
+}
+.vfh-dishes-closer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+.vfh-dishes-closer .vfh-dishes-section-index { color: #d2bb9d; }
+.vfh-dishes-closer h2 {
+  max-width: 620px;
+  margin: 10px 0 0;
+  font-size: clamp(28px, 3.5vw, 48px);
+  line-height: 1.25;
+  font-weight: 500;
+}
+.vfh-dishes-closer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 23px;
+  padding: 13px 17px;
+  border: 1px solid #dac9ad8e;
+  color: #fdf3df;
+  font-weight: 750;
+  font-size: 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: background .25s;
+}
+.vfh-dishes-closer a:hover { background: #ffffff18; }
+.vfh-dishes-closer a span { font-size: 20px; }
+@media (max-width: 1050px) {
+  .vfh-dishes-hero__inner {
+    grid-template-columns: 51% 49%;
+    min-height: 590px;
+  }
+  .vfh-dishes-hero h1 { font-size: clamp(48px, 5.3vw, 67px); }
+  .vfh-dishes-hero__visual { min-height: 470px; }
+  .vfh-dishes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vfh-dishes-card__body { min-height: 155px; }
+}
+@media (max-width: 760px) {
+  .vfh-dishes-hero__inner {
+    grid-template-columns: 1fr;
+    padding-top: 58px;
+    min-height: auto;
+  }
+  .vfh-dishes-hero__copy { padding: 10px 0 5px; }
+  .vfh-dishes-hero h1 {
+    font-size: clamp(45px, 8.8vw, 70px);
+    margin: 19px 0 20px;
+  }
+  .vfh-dishes-hero__copy > p {
+    font-size: 14px;
+    max-width: 560px;
+  }
+  .vfh-dishes-hero__visual {
+    min-height: 365px;
+    max-height: 450px;
+    margin-top: 10px;
+  }
+  .vfh-dishes-hero__plate--north {
+    width: 41%;
+    top: 0;
+    left: 13%;
+  }
+  .vfh-dishes-hero__plate--central {
+    width: 42%;
+    top: 10%;
+    right: 3%;
+  }
+  .vfh-dishes-hero__plate--south {
+    width: 35%;
+    bottom: 0;
+    left: 28%;
+  }
+  .vfh-dishes-hero__visual-note { right: 0; }
+  .vfh-dishes-hero__foot { padding-top: 13px; }
+  .vfh-dishes-collection__intro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .vfh-dishes-collection__intro h2 { font-size: clamp(42px, 7.5vw, 61px); }
+  .vfh-dishes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+  .vfh-dishes-facts__inner > div {
+    padding: 19px 14px;
+    gap: 9px;
+  }
+  .vfh-dishes-facts strong { font-size: 29px; }
+  .vfh-dishes-facts span {
+    font-size: 9px;
+    letter-spacing: .07em;
+  }
+  .vfh-dishes-extras__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .vfh-dishes .container { width: calc(100% - 36px); }
+  .vfh-dishes-hero__inner { padding-top: 40px; }
+  .vfh-dishes-hero h1 {
+    font-size: clamp(38px, 11.7vw, 58px);
+    line-height: 1.22;
+  }
+  .vfh-dishes-hero__copy > p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .vfh-dishes-hero__button {
+    min-width: 0;
+    width: 100%;
+    max-width: 290px;
+  }
+  .vfh-dishes-hero__visual {
+    min-height: 310px;
+    max-height: 350px;
+  }
+  .vfh-dishes-hero__plate span {
+    font-size: 8px;
+    padding: 5px 9px;
+  }
+  .vfh-dishes-hero__plate--north {
+    width: 53%;
+    top: -4%;
+    left: 1%;
+  }
+  .vfh-dishes-hero__plate--central {
+    width: 52%;
+    top: 17%;
+    right: -2%;
+  }
+  .vfh-dishes-hero__plate--south {
+    width: 45%;
+    bottom: -2%;
+    left: 10%;
+  }
+  .vfh-dishes-hero__visual-note { display: none; }
+  .vfh-dishes-hero__foot {
+    font-size: 8px;
+    letter-spacing: .1em;
+  }
+  .vfh-dishes-facts__inner > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 14px 8px;
+  }
+  .vfh-dishes-facts strong { font-size: 27px; }
+  .vfh-dishes-facts span {
+    font-size: 8px;
+    line-height: 1.4;
+  }
+  .vfh-dishes-collection { padding: 64px 0 42px; }
+  .vfh-dishes-collection__intro h2 { font-size: clamp(35px, 9vw, 49px); }
+  .vfh-dishes-collection__intro > p { font-size: 13px; }
+  .vfh-dishes-region { margin: 39px 0 63px; }
+  .vfh-dishes-region__header {
+    grid-template-columns: 37px 1fr 35px;
+    gap: 8px;
+    align-items: start;
+  }
+  .vfh-dishes-region__number {
+    font-size: 27px;
+    padding-top: 6px;
+  }
+  .vfh-dishes-region__number span { display: none; }
+  .vfh-dishes-region__heading h3 { font-size: clamp(22px, 6.4vw, 33px); }
+  .vfh-dishes-region__heading p { font-size: 12px; }
+  .vfh-dishes-region__count {
+    width: 35px;
+    height: 35px;
+    font-size: 13px;
+  }
+  .vfh-dishes-grid { gap: 10px; }
+  .vfh-dishes-card { border-radius: 11px; }
+  .vfh-dishes-card__number {
+    font-size: 11px;
+    top: 10px;
+    left: 10px;
+  }
+  .vfh-dishes-card__corner {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    top: 7px;
+    right: 7px;
+  }
+  .vfh-dishes-card__img {
+    width: 96%;
+    height: 96%;
+  }
+  .vfh-dishes-card__body {
+    padding: 13px 12px 15px;
+    min-height: 147px;
+  }
+  .vfh-dishes-card h4 {
+    font-size: clamp(15px, 4.35vw, 19px);
+    line-height: 1.38;
+  }
+  .vfh-dishes-card__place {
+    letter-spacing: .07em;
+    font-size: 11px;
+  }
+  .vfh-dishes-card__action {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .vfh-dishes-card__original { font-size: 12px; }
+  .vfh-dishes-extras { padding: 65px 0; }
+  .vfh-dishes-extras__heading { display: block; }
+  .vfh-dishes-extras__heading p { margin-top: 12px; }
+  .vfh-dishes-extras__grid { grid-template-columns: 1fr; }
+  .vfh-dishes-closer { padding: 50px 0; }
+  .vfh-dishes-closer__inner {
+    display: grid;
+    gap: 24px;
+  }
+  .vfh-dishes-closer a {
+    white-space: normal;
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vfh-dishes :is(a, button, img) {
+    transition: none !important;
+    animation: none !important;
+  }
+  .vfh-dishes-card.is-published:hover { transform: none; }
+  .vfh-dishes-card.is-published:hover .vfh-dishes-card__img { transform: none; }
+}
+
+/* v0.6.4 — functional Dish Archive polish. Counts, ornamental numbers and repeated CTA removed. */
+.vfh-dishes-hero__inner { min-height: min(610px, 73svh); }
+.vfh-dishes-hero__visual { min-height: 470px; }
+.vfh-dishes-collection { padding-top: clamp(52px, 6vw, 82px); }
+.vfh-dishes-region { margin: 40px 0 65px; }
+.vfh-dishes-region__header {
+  display: block;
+  margin-bottom: 25px;
+}
+.vfh-dishes-region__heading { max-width: 760px; }
+.vfh-dishes-region__heading h3 { margin-top: 5px; }
+.vfh-dishes-card__art::after { display: none; }
+.vfh-dishes-card__art { aspect-ratio: 1 / .89; }
+.vfh-dishes-card__img {
+  width: 91%;
+  height: 91%;
+}
+.vfh-dishes-card__body { min-height: 151px; }
+.vfh-dishes-card__action {
+  font-size: 11px;
+  letter-spacing: .02em;
+  line-height: 1.55;
+  padding-top: 13px;
+}
+.vfh-dishes-card.is-pending .vfh-dishes-card__action { color: #786b5d; }
+.vfh-dishes-card.is-published:focus-visible {
+  outline: 3px solid #ac523a;
+  outline-offset: 4px;
+}
+.vfh-dishes-card.is-published:hover .vfh-dishes-card__img { transform: scale(1.035); }
+/* One extra published dish becomes a compact, useful destination rather than an empty 3-column grid. */
+.vfh-dishes-extras {
+  padding: clamp(48px, 5vw, 72px) 0;
+  background: #eee6dc;
+}
+.vfh-dishes-extras__heading {
+  margin: 0 0 22px;
+  align-items: baseline;
+}
+.vfh-dishes-extras__heading h2 { font-size: clamp(29px, 3.6vw, 43px); }
+.vfh-dishes-extras__feature {
+  display: grid;
+  grid-template-columns: minmax(200px, 34%) minmax(0, 1fr);
+  max-width: 850px;
+  min-height: 230px;
+  overflow: hidden;
+  color: #30251f;
+  background: #fffdf9;
+  border: 1px solid #ded1c1;
+  border-radius: 14px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.vfh-dishes-extras__feature:hover {
+  border-color: #ac6a50;
+  transform: translateY(-3px);
+}
+.vfh-dishes-extras__feature:focus-visible {
+  outline: 3px solid #ac523a;
+  outline-offset: 4px;
+}
+.vfh-dishes-extras__feature-image {
+  min-height: 230px;
+  background: #e9d9c9;
+  overflow: hidden;
+}
+.vfh-dishes-extras__feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.vfh-dishes-extras__feature-content {
+  padding: clamp(23px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.vfh-dishes-extras__feature-content h3 {
+  font-size: clamp(23px, 2.5vw, 32px);
+  line-height: 1.3;
+  letter-spacing: -.03em;
+  margin: 0 0 10px;
+}
+.vfh-dishes-extras__feature-content p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+  color: #716052;
+}
+.vfh-dishes-extras__feature-content > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #9e4b33;
+}
+@media (max-width: 760px) {
+  .vfh-dishes-hero__inner { min-height: 0; }
+  .vfh-dishes-hero__visual { min-height: 350px; }
+  .vfh-dishes-region__header { display: block; }
+  .vfh-dishes-extras__feature { grid-template-columns: minmax(180px, 38%) 1fr; }
+}
+@media (max-width: 520px) {
+  .vfh-dishes-hero__visual { min-height: 310px; }
+  .vfh-dishes-card__body { min-height: 143px; }
+  .vfh-dishes-card__action { font-size: 10px; }
+  .vfh-dishes-extras__heading p { margin-top: 7px; }
+  .vfh-dishes-extras__feature { grid-template-columns: 1fr; }
+  .vfh-dishes-extras__feature-image {
+    min-height: 0;
+    height: 215px;
+  }
+  .vfh-dishes-extras__feature-content { padding: 22px; }
+}
+
+.vfh-dishes-pagination {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:32px 0 0;
+}
+.vfh-dishes-pagination .page-numbers {
+  display:inline-grid;
+  place-items:center;
+  min-width:38px;
+  min-height:38px;
+  border:1px solid #ded1c2;
+  border-radius:7px;
+  padding:7px 10px;
+  text-decoration:none;
+  color:#29221e;
+}
+.vfh-dishes-pagination .page-numbers.current {
+  background:#344c38;
+  color:#fff;
+  border-color:#344c38;
+}
+
+/* R10 — collection discovery and readability (archive-scoped). */
+.vfh-dishes .vfh-dishes-collection__intro {
+  gap: clamp(16px,3vw,44px);
+  margin-bottom: 28px;
+}
+.vfh-dishes .vfh-dishes-collection__intro > p {
+  font-size: 15px;
+  color: #624c3e;
+  max-width: 380px;
+}
+.vfh-dishes .vfh-dishes-section-index,
+.vfh-dishes .vfh-dishes-region__label {
+  font-size: 12px;
+  letter-spacing: .11em;
+  color: #8b412e;
+}
+.vfh-dishes-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(165px,210px) auto auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.vfh-dishes-toolbar input, .vfh-dishes-toolbar select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  color: #30251d;
+  border: 1px solid #bfae9e;
+  background: #fffdfa;
+  border-radius: 9px;
+  font-size: 15px;
+}
+.vfh-dishes-toolbar input::placeholder {
+  color: #766459;
+  opacity: 1;
+}
+.vfh-dishes-toolbar select {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12'%3E%3Cpath d='m2 3 6 6 6-6' fill='none' stroke='%235c4537' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-position: right 13px center;
+  background-repeat: no-repeat;
+}
+.vfh-dishes-toolbar button {
+  background: #ac523a;
+  border: 1px solid #ac523a;
+  color: #fff;
+  min-height: 48px;
+  padding: 0 20px;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.vfh-dishes-toolbar button:hover { background: #863e2b; }
+.vfh-dishes-toolbar__clear {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #873e2c;
+  padding: 0 8px;
+}
+.vfh-dishes-jump {
+  position:sticky;
+  top:var(--vfh-dish-sticky-top, 72px);
+  z-index:35;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  width:fit-content;
+  max-width:100%;
+  margin-top:12px;
+  padding:5px 9px;
+  border:1px solid #e6d7c8;
+  border-radius:12px;
+  background:rgba(251,247,241,.96);
+  box-shadow:0 8px 23px -21px #29221e;
+}
+.vfh-dishes-jump a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  color:#783e2d;
+  text-decoration:none;
+  padding:7px 14px;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:650;
+}
+.vfh-dishes-jump a[aria-current="location"] {
+  color:#fff;
+  background:#344c38;
+}
+.vfh-dishes-jump a:hover:not([aria-current="location"]) { background:#f1e4d7; }
+.vfh-dishes-jump a:focus-visible {
+  outline:3px solid #ac523a;
+  outline-offset:2px;
+}
+.vfh-dishes .vfh-dishes-filter__status {
+  font-size: 14px;
+  color: #6f5848;
+  margin-top: 14px;
+}
+.vfh-dishes-region { scroll-margin-top: calc(var(--vfh-dish-sticky-top, 72px) + var(--vfh-dish-jump-height, 56px) + 18px); }
+.vfh-dishes .vfh-dishes-region__heading p {
+  font-size: 15px;
+  color: #695244;
+}
+.vfh-dishes .vfh-dishes-card__place {
+  font-size: 12px;
+  letter-spacing: .065em;
+  color: #85412f;
+}
+.vfh-dishes .vfh-dishes-card__original {
+  color: #685546;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 13px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.vfh-dishes .vfh-dishes-card h4 {
+  font-size: clamp(19px,1.6vw,23px);
+  line-height: 1.35;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.vfh-dishes .vfh-dishes-card__action {
+  font-size: 12px;
+  color: #853a27;
+  padding-top: 12px;
+}
+.vfh-dishes .vfh-dishes-card__body { min-height: 162px; }
+.vfh-dishes-empty {
+  padding: 40px 20px;
+  border: 1px dashed #c9b5a6;
+  border-radius: 10px;
+  color: #614b3e;
+  font-size: 16px;
+}
+.vfh-dishes-empty a {
+  color: #813e2d;
+  text-decoration: underline;
+  margin-left: 8px;
+}
+.vfh-dishes .vfh-dishes-pagination .page-numbers {
+  min-width: 44px;
+  min-height: 44px;
+}
+.vfh-dishes :is(input,select,button):focus-visible {
+  outline: 3px solid #a84e36;
+  outline-offset: 3px;
+}
+@media(max-width:900px){.vfh-dishes-toolbar{grid-template-columns:minmax(0,1fr) minmax(160px,190px) auto}.vfh-dishes-toolbar__clear{grid-column:1 / -1;min-height:32px}}
+@media(max-width:680px){.vfh-dishes-toolbar{grid-template-columns:minmax(0,1fr) auto}.vfh-dishes-toolbar input{grid-column:1 / -1}.vfh-dishes-toolbar select{max-width:none}.vfh-dishes-jump{gap:15px}.vfh-dishes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){.vfh-dishes-grid{grid-template-columns:1fr}.vfh-dishes .vfh-dishes-card__art{aspect-ratio:1.45}.vfh-dishes .vfh-dishes-card__body{min-height:0;padding:17px}.vfh-dishes .vfh-dishes-card h4{font-size:22px}.vfh-dishes .vfh-dishes-card__place{font-size:12px}.vfh-dishes .vfh-dishes-card__action{font-size:13px}.vfh-dishes .vfh-dishes-card__original{font-size:14px}.vfh-dishes-toolbar button{padding-inline:15px}}
+
+@media(prefers-reduced-motion:reduce){.vfh-dishes-toolbar button,.vfh-dishes-jump a{transition:none}}
+
+/* Sticky navigation must not be trapped by the old overflow:hidden ancestor. */
+.vfh-dishes {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.vfh-dishes .vfh-dishes-region__total {
+  display:inline-block;
+  margin-top:10px;
+  font-size:13px;
+  font-weight:700;
+  color:#704535;
+}
+
+/* R10.2 — mobile discovery is two columns where labels fit; one column at 320px. */
+@media(max-width:680px){
+ .vfh-dishes-collection{padding-top:48px}
+ .vfh-dishes-collection__intro{margin-bottom:22px}
+ .vfh-dishes-jump {
+   gap:2px;
+   padding:4px 6px;
+   flex-wrap:nowrap;
+   width:100%;
+   justify-content:space-between
+ }
+ .vfh-dishes-jump a {
+   font-size:13px;
+   padding-inline:9px;
+   min-width:0;
+   flex:1
+ }
+ .vfh-dishes-region{margin:30px 0 48px}
+ .vfh-dishes-grid{gap:10px}
+ .vfh-dishes .vfh-dishes-card__art{aspect-ratio:1 / .92}
+ .vfh-dishes .vfh-dishes-card__body {
+   min-height:143px;
+   padding:12px 11px 14px
+ }
+ .vfh-dishes .vfh-dishes-card h4 {
+   font-size:clamp(16px,4.2vw,19px);
+   line-height:1.32;
+   letter-spacing:-.025em
+ }
+ .vfh-dishes .vfh-dishes-card__place {
+   font-size:11px;
+   line-height:1.4
+ }
+ .vfh-dishes .vfh-dishes-card__action {
+   font-size:11px;
+   padding-top:9px;
+   line-height:1.4
+ }
+ .vfh-dishes .vfh-dishes-card__original{font-size:12px}
+ .vfh-dishes .vfh-dishes-region__heading p{font-size:14px}
+ .vfh-dishes .vfh-dishes-filter__status{font-size:13px}
+}
+@media(max-width:350px){
+ .vfh-dishes .vfh-dishes-card__art{aspect-ratio:1.55}
+ .vfh-dishes .vfh-dishes-card__body {
+   min-height:0;
+   padding:16px
+ }
+ .vfh-dishes .vfh-dishes-card h4{font-size:20px}
+ .vfh-dishes .vfh-dishes-card__action{font-size:13px}
+ .vfh-dishes-jump a {
+   font-size:12px;
+   padding-inline:5px
+ }
+}
+
+/* R11 — responsive editorial rhythm and measurable sticky navigation.
+   The JS updates only --vfh-dish-sticky-top / --vfh-dish-jump-height.
+   CSS-only fallback covers logged-in editors if JavaScript is disabled. */
+.vfh-dishes { --vfh-dish-sticky-top: 72px; --vfh-dish-jump-height: 56px; }
+body.admin-bar .vfh-dishes { --vfh-dish-sticky-top: 104px; }
+.vfh-dishes .vfh-dishes-jump {
+  top: var(--vfh-dish-sticky-top);
+  z-index: 40;
+  margin-bottom: 6px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.vfh-dishes .vfh-dishes-region {
+  scroll-margin-top: calc(var(--vfh-dish-sticky-top) + var(--vfh-dish-jump-height) + 18px);
+}
+.vfh-dishes #vfh-flavor-collection { scroll-margin-top: calc(var(--vfh-dish-sticky-top) + 16px); }
+.vfh-dishes .vfh-dishes-hero__inner {
+  min-height: min(520px, 68svh);
+  padding-block: 25px;
+}
+.vfh-dishes .vfh-dishes-hero__copy { padding-block: 30px; }
+.vfh-dishes .vfh-dishes-hero h1 {
+  font-size: clamp(40px, 5vw, 70px);
+  line-height: 1.21;
+  margin: 18px 0 20px;
+}
+.vfh-dishes .vfh-dishes-hero__copy > p {
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.vfh-dishes .vfh-dishes-hero__visual { min-height: 350px; }
+.vfh-dishes .vfh-dishes-hero__button { min-height: 44px; }
+.vfh-dishes .vfh-dishes-jump a { white-space: nowrap; }
+@media (max-width: 820px) {
+  .vfh-dishes { --vfh-dish-sticky-top: 65px; }
+  body.admin-bar .vfh-dishes { --vfh-dish-sticky-top: 111px; }
+}
+@media (max-width: 760px) {
+  .vfh-dishes .vfh-dishes-hero__inner {
+    min-height: 0;
+    padding-block: 30px 15px;
+  }
+  .vfh-dishes .vfh-dishes-hero__copy { padding: 14px 0; }
+  .vfh-dishes .vfh-dishes-hero h1 { font-size: clamp(37px, 7.2vw, 55px); }
+  .vfh-dishes .vfh-dishes-hero__visual {
+    min-height: 270px;
+    max-height: 310px;
+    margin-top: 0;
+  }
+  .vfh-dishes .vfh-dishes-jump { max-width: 100%; }
+}
+@media (max-width: 620px) {
+  .vfh-dishes { --vfh-dish-sticky-top: 62px; }
+  .vfh-dishes .vfh-dishes-jump {
+    flex-wrap: nowrap;
+    width: 100%;
+    padding: 4px;
+    gap: 2px;
+  }
+  .vfh-dishes .vfh-dishes-jump a {
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: clamp(11px, 3.2vw, 13px);
+  }
+  .vfh-dishes .vfh-dishes-hero__inner { padding-block: 22px 8px; }
+  .vfh-dishes .vfh-dishes-hero h1 {
+    font-size: clamp(36px, 9.7vw, 49px);
+    line-height: 1.23;
+  }
+  .vfh-dishes .vfh-dishes-hero__visual {
+    min-height: 230px;
+    max-height: 265px;
+  }
+  .vfh-dishes .vfh-dishes-hero__plate--north { top: 0; }
+  .vfh-dishes .vfh-dishes-hero__plate--central { top: 10%; }
+  .vfh-dishes .vfh-dishes-hero__plate--south { bottom: 0; }
+  .vfh-dishes .vfh-dishes-hero__button {
+    width: auto;
+    min-width: 0;
+    padding: 11px 18px;
+  }
+  .vfh-dishes .vfh-dishes-collection { padding-top: 38px; }
+}
+@media (min-width: 601px) and (max-width: 782px) {
+  body.admin-bar .vfh-dishes { --vfh-dish-sticky-top: 111px; }
+}
+/* WordPress admin bar stops being fixed at <=600px; measure its actual
+   disappearing position in JS rather than reserving an empty 46px forever. */
+@media (max-width: 600px) {
+  body.admin-bar .vfh-dishes { --vfh-dish-sticky-top: 62px; }
+}
+@media (max-width: 350px) {
+  .vfh-dishes .vfh-dishes-hero__visual { min-height: 200px; }
+  .vfh-dishes .vfh-dishes-jump a { padding-inline: 2px; }
+}
+
+/* Prevent double-counting the global html scroll-padding (84px) and the
+   archive's measured header+tab scroll-margin when jumping to regions. */
+html:has(body.post-type-archive-vfh_dish) { scroll-padding-top: 0; }
+
+/* R15.6 — Region jump links are navigation, not a second active filter.
+   No selected link appears until a section actually reaches the scroll threshold. */
+.vfh-dishes .vfh-dishes-jump { gap: 5px; }
+.vfh-dishes .vfh-dishes-jump__label {
+  color: #675044; font-size: 12px; font-weight: 700;
+  line-height: 1.4; padding-inline: 7px; white-space: nowrap;
+}
+.vfh-dishes .vfh-dishes-jump a[aria-current="location"] {
+  color: #344c38; background: #f2ebe1;
+  box-shadow: inset 0 -2px 0 #344c38;
+}
+.vfh-dishes .vfh-dishes-jump a:hover:not([aria-current="location"]) {
+  background: #f1e4d7; color: #633422;
+}
+.vfh-dishes .vfh-dishes-card__original {
+  color: #554235;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.vfh-dishes .vfh-dishes-filter__status { color: #534236; }
+.vfh-dishes .vfh-dishes-region__heading p { color: #564439; }
+.vfh-dishes .vfh-dishes-card.is-published:focus-visible {
+  outline: 3px solid #91402d; outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .vfh-dishes .vfh-dishes-jump { gap: 1px; }
+  .vfh-dishes .vfh-dishes-jump__label {
+    flex: 0 0 auto; padding-inline: 3px 4px;
+    font-size: 11px; letter-spacing: 0;
+  }
+  .vfh-dishes .vfh-dishes-jump a {
+    flex: 1 1 0; min-width: 0; padding-inline: 3px;
+    font-size: clamp(11px, 3.15vw, 13px);
+  }
+  .vfh-dishes .vfh-dishes-card__place {
+    font-size: 12px;
+    color: #783a28;
+  }
+  .vfh-dishes .vfh-dishes-card__original {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .vfh-dishes .vfh-dishes-card__action {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding-top: 7px; font-size: 12px; line-height: 1.4;
+  }
+  .vfh-dishes .vfh-dishes-filter__status { font-size: 14px; }
+  .vfh-dishes .vfh-dishes-region__heading p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+@media (max-width: 350px) {
+  .vfh-dishes .vfh-dishes-jump a {
+    font-size: 11px;
+    padding-inline: 2px;
+  }
+}
+
+/* R16.2.2 — Editorial section navigation; active is not keyboard focus. */
+.vfh-dishes .vfh-dishes-jump {
+  gap: 4px; padding: 4px 8px; border-radius: 8px; box-shadow: none;
+  background: #fbf7f1; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.vfh-dishes .vfh-dishes-jump a {
+  color: #655346; border-radius: 0; border-bottom: 2px solid transparent;
+  background: transparent; box-shadow: none; white-space: normal; text-align: center;
+}
+.vfh-dishes .vfh-dishes-jump a[aria-current="location"] {
+  color: #873b28; background: transparent; box-shadow: none; border-bottom-color: #ac523a;
+}
+.vfh-dishes .vfh-dishes-jump a:hover:not([aria-current="location"]) {
+  background: transparent; color: #873b28; border-bottom-color: #d6a18c;
+}
+.vfh-dishes .vfh-dishes-jump a:focus-visible { outline-offset: -3px; }
+.vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action {
+  color: #873b28; font-weight: 750; text-transform: none; letter-spacing: 0;
+  border: 0; text-decoration: none;
+}
+.vfh-dishes .vfh-dishes-card.is-published:hover .vfh-dishes-card__action { color: #5c291b; }
+@media (max-width: 700px) {
+  .vfh-dishes .vfh-dishes-jump {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 0 4px;
+    padding: 6px 8px 4px;
+  }
+  .vfh-dishes .vfh-dishes-jump__label {
+    flex: 0 0 100%;
+    padding: 0 4px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .vfh-dishes .vfh-dishes-jump a {
+    flex: 1 1 0;
+    min-height: 44px;
+    min-width: 0;
+    padding: 5px 2px;
+    font-size: 12px;
+  }
+  .vfh-dishes { --vfh-dish-sticky-top: 64px; --vfh-dish-jump-height: 78px; }
+  body.admin-bar .vfh-dishes { --vfh-dish-sticky-top: 110px; }
+  .vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action { font-size: 12px; }
+}
+@media (max-width: 600px) { body.admin-bar .vfh-dishes { --vfh-dish-sticky-top: 64px; } }
+
+/* R17.6 — Refined Editorial Food Collection. Archive-only presentation. */
+.vfh-dishes {
+  --dc-card-line: #ded2c3;
+  --dc-focus: #873b28;
+  --dc-section-gap: clamp(44px, 6vw, 80px);
+}
+.vfh-dishes .vfh-dishes-collection { padding-block: clamp(40px, 5vw, 72px) var(--dc-section-gap); }
+.vfh-dishes .vfh-dishes-collection__intro {
+  gap: 12px 32px;
+  margin-bottom: 24px;
+}
+.vfh-dishes .vfh-dishes-collection__intro h2 {
+  font-size: clamp(32px, 3.8vw, 54px);
+  line-height: 1.22;
+  margin-top: 9px;
+}
+.vfh-dishes .vfh-dishes-collection__intro h2 span,
+.vfh-dishes .vfh-dishes-collection__intro h2 em { display: inline; }
+.vfh-dishes .vfh-dishes-collection__intro h2 span::after {
+  content: " ";
+  white-space: pre;
+}
+.vfh-dishes .vfh-dishes-collection__intro > p {
+  margin: 0;
+  line-height: 1.65;
+}
+.vfh-dishes .vfh-dishes-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.vfh-dishes-toolbar__regions {
+  min-width: 0;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid #cbbbad;
+  border-radius: 9px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  background: #f0e8dc;
+}
+.vfh-dishes-toolbar__region {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  cursor: pointer;
+}
+.vfh-dishes-toolbar__region input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.vfh-dishes-toolbar__region span {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 4px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #514235;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.vfh-dishes-toolbar__region input:checked + span {
+  color: #fff;
+  background: var(--dc-forest);
+}
+.vfh-dishes-toolbar__region:hover input:not(:checked) + span { background: #e1d5c5; }
+.vfh-dishes-toolbar__region input:focus-visible + span {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: 2px;
+}
+.vfh-dishes-toolbar__search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: stretch;
+  min-width: 0;
+}
+.vfh-dishes .vfh-dishes-toolbar__search input {
+  grid-column: auto;
+  min-height: 52px;
+  padding-inline: 38px 12px;
+  background: #fffdfa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23766559' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E") no-repeat 11px center;
+  font-size: 16px;
+}
+.vfh-dishes .vfh-dishes-toolbar__search button {
+  min-height: 52px;
+  background: #91402d;
+  border-color: #91402d;
+  padding-inline: clamp(12px, 2vw, 24px);
+}
+.vfh-dishes .vfh-dishes-toolbar__search button:hover { background: #703221; }
+.vfh-dishes .vfh-dishes-toolbar__clear {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vfh-dishes .vfh-dishes-jump {
+  border-color: var(--dc-card-line);
+  background: var(--dc-paper);
+}
+.vfh-dishes .vfh-dishes-region { margin: 32px 0 var(--dc-section-gap); }
+.vfh-dishes .vfh-dishes-region:last-of-type { margin-bottom: 0; }
+.vfh-dishes .vfh-dishes-region__header { margin-bottom: 20px; }
+.vfh-dishes .vfh-dishes-region__heading { max-width: none; }
+.vfh-dishes-region__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.vfh-dishes .vfh-dishes-region__total {
+  margin: 0;
+  color: #655346;
+  font-size: 13px;
+  font-weight: 600;
+}
+.vfh-dishes .vfh-dishes-region__heading h3 {
+  font-size: clamp(27px, 3vw, 42px);
+  letter-spacing: -.025em;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.vfh-dishes .vfh-dishes-region__heading p {
+  max-width: 760px;
+  line-height: 1.65;
+}
+.vfh-dishes .vfh-dishes-region + .vfh-dishes-region {
+  border-top: 1px solid var(--dc-card-line);
+  padding-top: clamp(25px, 3.5vw, 44px);
+}
+.vfh-dishes .vfh-dishes-grid { gap: clamp(12px, 1.7vw, 22px); }
+.vfh-dishes .vfh-dishes-card {
+  border: 1px solid var(--dc-card-line);
+  border-radius: 10px;
+  box-shadow: none;
+  scroll-margin-top: calc(var(--vfh-dish-sticky-top) + var(--vfh-dish-jump-height) + 18px);
+}
+.vfh-dishes .vfh-dishes-card[hidden], .vfh-dishes .vfh-dishes-region__more[hidden] { display: none !important; }
+.vfh-dishes .vfh-dishes-card__art {
+  aspect-ratio: 1 / .90;
+  background: #eee5d8;
+}
+.vfh-dishes .vfh-dishes-card__img {
+  position: absolute;
+  inset: 2.5%;
+  width: 95%;
+  height: 95%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 9px 8px rgba(46, 30, 24, .18));
+}
+.vfh-dishes .vfh-dishes-card__body {
+  min-height: 0;
+  padding: clamp(12px, 1.5vw, 20px);
+}
+.vfh-dishes .vfh-dishes-card__place {
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: .045em;
+  color: #873b28;
+  overflow-wrap: anywhere;
+}
+.vfh-dishes .vfh-dishes-card h4 {
+  display: block;
+  font-size: clamp(19px, 1.65vw, 23px);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+  margin: 7px 0 5px;
+  text-wrap: initial;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.vfh-dishes .vfh-dishes-card__original {
+  display: block;
+  overflow: visible;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+.vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action::after {
+  content: "";
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.vfh-dishes .vfh-dishes-card.is-published:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: #ac6a50;
+}
+.vfh-dishes .vfh-dishes-card.is-published:hover .vfh-dishes-card__img { transform: scale(1.025); }
+.vfh-dishes .vfh-dishes-card.is-published:hover .vfh-dishes-card__action {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vfh-dishes .vfh-dishes-card.is-published:focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: 3px;
+}
+.vfh-dishes .vfh-dishes-region__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 10px 16px;
+  background: transparent;
+  color: #873b28;
+  border: 1px solid #b9846e;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.vfh-dishes .vfh-dishes-region__more:hover { background: #f0e5d8; }
+.vfh-dishes .vfh-dishes-hero__button { min-height: 48px; }
+/* Footer polish is deliberately limited to the Dish archive. */
+body.post-type-archive-vfh_dish .site-footer.vfh-footer { padding-block: clamp(36px, 4.5vw, 64px) 20px; }
+body.post-type-archive-vfh_dish .vfh-footer__brand p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+body.post-type-archive-vfh_dish .vfh-footer__links { gap: 8px 22px; }
+body.post-type-archive-vfh_dish :is(.vfh-footer__links, .vfh-footer__bottom) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+body.post-type-archive-vfh_dish .vfh-footer__bottom small {
+  font-size: 13px;
+  color: #655346;
+}
+@media (max-width: 900px) {
+  .vfh-dishes .vfh-dishes-toolbar { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .vfh-dishes .vfh-dishes-hero__inner { padding-block: 20px 12px; }
+  .vfh-dishes .vfh-dishes-hero__copy { padding: 8px 0 0; }
+  .vfh-dishes .vfh-dishes-hero h1 {
+    font-size: clamp(34px, 8.5vw, 48px);
+    margin: 12px 0 12px;
+  }
+  .vfh-dishes .vfh-dishes-hero__copy > p {
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+  .vfh-dishes .vfh-dishes-hero__visual {
+    height: clamp(182px, 53vw, 255px);
+    min-height: 0;
+    max-height: none;
+    margin: 6px 0 0;
+  }
+  .vfh-dishes .vfh-dishes-hero__plate {
+    height: 78%;
+    transform: none;
+  }
+  .vfh-dishes .vfh-dishes-hero__plate img {
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .vfh-dishes .vfh-dishes-hero__plate--north { top: 0; }
+  .vfh-dishes .vfh-dishes-hero__plate--central {
+    top: 12%;
+    right: 0;
+  }
+  .vfh-dishes .vfh-dishes-hero__plate--south { bottom: 0; }
+  .vfh-dishes .vfh-dishes-collection__intro { margin-bottom: 18px; }
+  .vfh-dishes .vfh-dishes-collection__intro h2 { font-size: clamp(30px, 7.8vw, 40px); }
+  .vfh-dishes .vfh-dishes-collection__intro > p { font-size: 14px; }
+  .vfh-dishes .vfh-dishes-region__heading h3 { font-size: clamp(25px, 6.4vw, 34px); }
+  .vfh-dishes .vfh-dishes-card__body { padding: 12px 11px 10px; }
+  .vfh-dishes .vfh-dishes-card h4 { font-size: clamp(17px, 4.6vw, 21px); }
+  .vfh-dishes .vfh-dishes-card__original { font-size: 13px; }
+  .vfh-dishes .vfh-dishes-card__place { font-size: 11px; }
+  .vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action { font-size: 13px; }
+  .vfh-dishes .vfh-dishes-card.is-published:hover .vfh-dishes-card__img { transform: none; }
+  body.post-type-archive-vfh_dish .vfh-footer__main { padding-bottom: 24px; }
+  body.post-type-archive-vfh_dish .vfh-footer__bottom {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 350px) {
+  .vfh-dishes-toolbar__region span {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .vfh-dishes .vfh-dishes-card__art { aspect-ratio: 1.45; }
+  .vfh-dishes .vfh-dishes-card h4 { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vfh-dishes .vfh-dishes-card.is-published:hover .vfh-dishes-card__img,
+  .vfh-dishes .vfh-dishes-hero__button:hover { transform: none; }
+}
+
+/* R17.8 — Modern Editorial × SaaS UX, archive scoped. */
+.vfh-dishes { --dc-paper:#f8f5ef; --dc-gallery-line:#ddd3c6; --dc-gallery-muted:#62584e; --dc-gallery-surface:#fffcf7; --dc-section-gap:clamp(40px,5vw,72px); overflow:clip; }
+.vfh-dishes .vfh-dishes-hero { background:#29201a; }
+.vfh-dishes .vfh-dishes-hero::before { background:radial-gradient(ellipse at 76% 50%,#4d3227 0,transparent 66%); }
+.vfh-dishes .vfh-dishes-hero__inner {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  gap:clamp(18px,3vw,46px);
+  min-height:0;
+  padding-block:clamp(38px,4.8vw,74px);
+}
+.vfh-dishes .vfh-dishes-hero__copy {
+  padding:0;
+  max-width:590px;
+}
+.vfh-dishes .vfh-dishes-hero h1 {
+  font-size:clamp(40px,4.5vw,66px);
+  line-height:1.16;
+  margin:16px 0;
+}
+.vfh-dishes .vfh-dishes-hero h1 em { color:#e3a083; }
+.vfh-dishes .vfh-dishes-hero__copy > p {
+  font-size:clamp(15px,1.2vw,17px);
+  line-height:1.65;
+  margin:0 0 22px;
+  color:#e5d5c7;
+}
+.vfh-dishes .vfh-dishes-hero__button {
+  min-width:0;
+  width:auto;
+  min-height:48px;
+  padding:10px 17px;
+  gap:16px;
+  border-radius:7px;
+  font-size:14px;
+}
+.vfh-dishes .vfh-dishes-hero__button:hover { transform:none; }
+.vfh-dishes .vfh-dishes-hero__visual {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  align-items:center;
+  min-height:0;
+  height:clamp(190px,25vw,320px);
+  max-height:none;
+  align-self:center;
+  margin:0;
+  gap:0;
+}
+.vfh-dishes .vfh-dishes-hero__plate {
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:80%;
+  transform:none;
+  min-width:0;
+  display:grid;
+  place-items:center;
+}
+.vfh-dishes .vfh-dishes-hero__plate--central { height:100%; }
+.vfh-dishes .vfh-dishes-hero__plate img {
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  min-height:0;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 12px 12px #130c0880);
+}
+/* A single discovery panel: native controls with visible labels. */
+.vfh-dishes .vfh-dishes-collection { padding-block:clamp(32px,4vw,58px) var(--dc-section-gap); }
+.vfh-dishes .vfh-dishes-collection__intro {
+  grid-template-columns:minmax(0,1fr) minmax(0,.65fr);
+  gap:12px 24px;
+  margin:0 0 20px;
+  align-items:end;
+}
+.vfh-dishes .vfh-dishes-collection__intro h2 {
+  font-size:clamp(30px,3vw,44px);
+  line-height:1.2;
+  margin:7px 0 0;
+}
+.vfh-dishes .vfh-dishes-collection__intro > p {
+  font-size:15px;
+  line-height:1.6;
+  max-width:360px;
+  justify-self:end;
+}
+.vfh-dishes .vfh-dishes-toolbar {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  align-items:start;
+  gap:10px 20px;
+  padding:clamp(14px,2vw,22px);
+  border:1px solid var(--dc-gallery-line);
+  border-radius:14px;
+  background:var(--dc-gallery-surface);
+  margin-bottom:10px;
+}
+.vfh-dishes-toolbar__filter,.vfh-dishes-toolbar__search-wrap {
+  min-width:0;
+  display:grid;
+  gap:7px;
+}
+.vfh-dishes-toolbar__label {
+  font-size:13px;
+  line-height:1.5;
+  font-weight:700;
+  color:#42372e;
+}
+.vfh-dishes .vfh-dishes-toolbar__regions {
+  background:#f0eae0;
+  border:0;
+  padding:4px;
+  gap:3px;
+  border-radius:9px;
+}
+.vfh-dishes .vfh-dishes-toolbar__region span {
+  min-height:44px;
+  font-size:14px;
+  padding:5px 4px;
+  border-radius:6px;
+}
+.vfh-dishes .vfh-dishes-toolbar__region input:focus-visible + span { outline-offset:1px; }
+.vfh-dishes .vfh-dishes-toolbar__search input,.vfh-dishes .vfh-dishes-toolbar__search button {
+  min-height:52px;
+  border-radius:8px;
+}
+.vfh-dishes .vfh-dishes-toolbar__search button { padding-inline:20px; }
+.vfh-dishes .vfh-dishes-toolbar__clear {
+  min-height:44px;
+  padding:0;
+}
+.vfh-dishes .vfh-dishes-jump {
+  width:100%;
+  background:var(--dc-paper);
+  border:0;
+  border-bottom:1px solid var(--dc-gallery-line);
+  border-radius:0;
+  padding:0;
+  gap:8px;
+  justify-content:flex-start;
+}
+.vfh-dishes .vfh-dishes-jump__label {
+  font-size:13px;
+  padding-inline:0 6px;
+}
+.vfh-dishes .vfh-dishes-jump a {
+  flex:0 1 auto;
+  font-size:14px;
+  padding-inline:12px;
+}
+.vfh-dishes .vfh-dishes-filter__status {
+  font-size:14px;
+  margin-top:12px;
+  color:var(--dc-gallery-muted);
+  font-weight:500;
+}
+/* Gallery: inset art, consistent surface, readable information. */
+.vfh-dishes .vfh-dishes-region { margin:30px 0 var(--dc-section-gap); }
+.vfh-dishes .vfh-dishes-region + .vfh-dishes-region {
+  padding-top:30px;
+  border-color:var(--dc-gallery-line);
+}
+.vfh-dishes .vfh-dishes-region__header { margin-bottom:18px; }
+.vfh-dishes .vfh-dishes-region__meta { align-items:center; }
+.vfh-dishes .vfh-dishes-region__label {
+  color:#344c38;
+  letter-spacing:.09em;
+  font-size:12px;
+}
+.vfh-dishes .vfh-dishes-region__total {
+  color:var(--dc-gallery-muted);
+  font-size:13px;
+  font-weight:600;
+}
+.vfh-dishes .vfh-dishes-region__heading h3 {
+  font-size:clamp(27px,2.8vw,38px);
+  line-height:1.25;
+  margin:5px 0;
+}
+.vfh-dishes .vfh-dishes-region__heading p {
+  color:var(--dc-gallery-muted);
+  font-size:15px;
+}
+.vfh-dishes .vfh-dishes-grid { gap:clamp(12px,1.8vw,24px); }
+.vfh-dishes .vfh-dishes-card {
+  padding:8px;
+  background:var(--dc-gallery-surface);
+  border:1px solid var(--dc-gallery-line);
+  border-radius:14px;
+  overflow:visible;
+  box-shadow:none;
+}
+.vfh-dishes .vfh-dishes-card .vfh-dishes-card__art {
+  aspect-ratio:1.15;
+  border-radius:9px;
+  background:#eee6da;
+}
+.vfh-dishes .vfh-dishes-card__img {
+  inset:2%;
+  width:96%;
+  height:96%;
+  filter:drop-shadow(0 7px 7px #30231924);
+}
+.vfh-dishes .vfh-dishes-card__body { padding:13px 8px 5px; }
+.vfh-dishes .vfh-dishes-card__place {
+  text-transform:none;
+  font-size:13px;
+  letter-spacing:0;
+  font-weight:650;
+  color:#873b28;
+}
+.vfh-dishes .vfh-dishes-card h4 {
+  font-size:clamp(19px,1.65vw,23px);
+  line-height:1.32;
+  margin:5px 0;
+}
+.vfh-dishes .vfh-dishes-card__original {
+  font-size:14px;
+  color:var(--dc-gallery-muted);
+  line-height:1.5;
+  margin-bottom:7px;
+}
+.vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action {
+  min-height:44px;
+  font-size:14px;
+  border-top:1px solid #e8ded2;
+  padding:8px 0 0;
+}
+.vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action::after { content:none; }
+.vfh-dishes .vfh-dishes-card.is-published:hover .vfh-dishes-card__img { transform:none; }
+.vfh-dishes .vfh-dishes-card.is-published:hover { border-color:#a87761; }
+.vfh-dishes .vfh-dishes-region__more {
+  max-width:420px;
+  margin:16px auto 0;
+  border-color:#a9816f;
+  background:var(--dc-gallery-surface);
+  border-radius:9px;
+}
+@media(max-width:900px){.vfh-dishes .vfh-dishes-toolbar{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .vfh-dishes .vfh-dishes-hero__inner {
+   grid-template-columns:minmax(0,1fr);
+   gap:12px;
+   padding-block:28px 16px
+ }
+ .vfh-dishes .vfh-dishes-hero h1 {
+   font-size:clamp(34px,9vw,48px);
+   margin:12px 0
+ }
+ .vfh-dishes .vfh-dishes-hero__copy > p {
+   font-size:15px;
+   margin-bottom:16px
+ }
+ .vfh-dishes .vfh-dishes-hero__visual {
+   width:100%;
+   height:clamp(108px,38vw,220px)
+ }
+ .vfh-dishes .vfh-dishes-collection__intro {
+   grid-template-columns:1fr;
+   gap:7px;
+   margin-bottom:16px
+ }
+ .vfh-dishes .vfh-dishes-collection__intro h2{font-size:clamp(28px,7.5vw,38px)}
+ .vfh-dishes .vfh-dishes-collection__intro > p {
+   justify-self:start;
+   font-size:14px
+ }
+ .vfh-dishes .vfh-dishes-toolbar {
+   padding:12px;
+   gap:12px;
+   border-radius:12px
+ }
+ .vfh-dishes .vfh-dishes-toolbar__region span {
+   font-size:12px;
+   padding-inline:3px
+ }
+ .vfh-dishes .vfh-dishes-toolbar__search button{padding-inline:13px}
+ .vfh-dishes .vfh-dishes-jump {
+   display:grid;
+   grid-template-columns:repeat(3,minmax(0,1fr));
+   gap:0 3px
+ }
+ .vfh-dishes .vfh-dishes-jump__label {
+   grid-column:1 / -1;
+   font-size:12px;
+   padding-block:3px
+ }
+ .vfh-dishes .vfh-dishes-jump a {
+   padding-inline:3px;
+   font-size:13px
+ }
+ .vfh-dishes .vfh-dishes-region__heading h3{font-size:clamp(25px,6.5vw,32px)}
+ .vfh-dishes .vfh-dishes-region__heading p{font-size:14px}
+ .vfh-dishes .vfh-dishes-card {
+   padding:5px;
+   border-radius:10px
+ }
+ .vfh-dishes .vfh-dishes-card .vfh-dishes-card__art {
+   aspect-ratio:1.02;
+   border-radius:6px
+ }
+ .vfh-dishes .vfh-dishes-card__body{padding:9px 6px 3px}
+ .vfh-dishes .vfh-dishes-card__place{font-size:12px}
+ .vfh-dishes .vfh-dishes-card h4{font-size:clamp(17px,4.6vw,21px)}
+ .vfh-dishes .vfh-dishes-card__original{font-size:13px}
+ .vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action{font-size:13px}
+}
+@media(max-width:350px){
+ .vfh-dishes .vfh-dishes-card .vfh-dishes-card__art{aspect-ratio:1.45}
+ .vfh-dishes .vfh-dishes-card h4{font-size:21px}
+ .vfh-dishes .vfh-dishes-card__body{padding:12px}
+ .vfh-dishes .vfh-dishes-toolbar__regions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vfh-dishes .vfh-dishes-toolbar__region span{font-size:13px}
+}
+
+
+/* R17.10 — asymmetric editorial hero, flat native GET controls and borderless gallery. */
+.vfh-dishes { --dc-section-gap: clamp(36px, 4.5vw, 60px); }
+.vfh-dishes .vfh-dishes-hero__visual {
+  display: block; height: clamp(240px, 29vw, 390px); isolation: isolate;
+}
+.vfh-dishes .vfh-dishes-hero__plate {
+  position: absolute;
+  inset: auto;
+  transform: none;
+}
+.vfh-dishes .vfh-dishes-hero__plate--north {
+  left: 3%;
+  top: 0;
+  width: 48%;
+  height: 61%;
+  z-index: 2;
+}
+.vfh-dishes .vfh-dishes-hero__plate--south {
+  left: 1%;
+  bottom: 0;
+  width: 44%;
+  height: 53%;
+  z-index: 3;
+}
+.vfh-dishes .vfh-dishes-hero__plate--central {
+  right: 0;
+  top: 9%;
+  width: 62%;
+  height: 87%;
+  z-index: 4;
+}
+.vfh-dishes .vfh-dishes-hero__plate img { display: block; }
+.vfh-dishes .vfh-dishes-toolbar {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center;
+  gap: 8px 24px; padding: 0; border: 0; border-radius: 0; background: transparent;
+  margin-bottom: 8px;
+}
+.vfh-dishes .vfh-dishes-toolbar__regions {
+  gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent;
+}
+.vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region {
+  display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px;
+  padding: 7px 5px; border: 1px solid #d1c4b5; border-radius: 24px;
+  background: transparent; color: #514235; font-size: 14px; font-weight: 650;
+  line-height: 1.3; text-align: center; overflow-wrap: anywhere;
+}
+.vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region[aria-pressed="true"] {
+  background: var(--dc-forest); border-color: var(--dc-forest); color: #fff;
+}
+.vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region[aria-pressed="false"]:hover {
+  background: #eee5d9; border-color: #947663;
+}
+.vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region:focus-visible,
+.vfh-dishes .vfh-dishes-toolbar__search :is(input,button):focus-visible {
+  outline: 3px solid var(--dc-focus);
+  outline-offset: 2px;
+}
+.vfh-dishes .vfh-dishes-jump {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start;
+  gap: 0 6px; padding: 0; border-radius: 0; box-shadow: none;
+}
+.vfh-dishes .vfh-dishes-jump__label {
+  flex: 0 0 auto;
+  padding: 0 6px 0 0;
+  font-weight: 500;
+}
+.vfh-dishes .vfh-dishes-jump a {
+  flex: 0 1 auto;
+  padding-inline: 12px;
+}
+.vfh-dishes .vfh-dishes-region { margin: 26px 0 var(--dc-section-gap); }
+.vfh-dishes .vfh-dishes-region + .vfh-dishes-region { padding-top: clamp(20px, 2.6vw, 34px); }
+.vfh-dishes .vfh-dishes-region:last-of-type { margin-bottom: 0; }
+.vfh-dishes .vfh-dishes-grid { gap: clamp(16px, 2vw, 28px) clamp(12px, 1.8vw, 24px); }
+.vfh-dishes .vfh-dishes-card,
+.vfh-dishes .vfh-dishes-card.is-published:hover {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  transform: none;
+}
+.vfh-dishes .vfh-dishes-card { border-radius: 8px; }
+.vfh-dishes .vfh-dishes-card .vfh-dishes-card__art {
+  aspect-ratio: 1.15;
+  border-radius: 8px;
+}
+.vfh-dishes .vfh-dishes-card__img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.vfh-dishes .vfh-dishes-card__body {
+  min-height: 0;
+  padding: 11px 0 0;
+}
+.vfh-dishes .vfh-dishes-card h4 { margin: 4px 0 3px; }
+.vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action {
+  border: 0; min-height: 32px; padding: 5px 0 0; font-weight: 600; font-size: 14px;
+}
+.vfh-dishes .vfh-dishes-card.is-published:hover .vfh-dishes-card__action { text-decoration: underline; }
+@media (max-width: 900px) {
+  .vfh-dishes .vfh-dishes-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .vfh-dishes .vfh-dishes-hero__visual { height: clamp(145px, 47vw, 280px); }
+  .vfh-dishes .vfh-dishes-hero__plate--north {
+    left: 5%;
+    top: 0;
+    width: 46%;
+    height: 62%;
+  }
+  .vfh-dishes .vfh-dishes-hero__plate--south {
+    left: 0;
+    bottom: 0;
+    width: 43%;
+    height: 52%;
+  }
+  .vfh-dishes .vfh-dishes-hero__plate--central {
+    right: 0;
+    top: 9%;
+    width: 61%;
+    height: 88%;
+  }
+  .vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region {
+    font-size: 13px;
+    padding-inline: 3px;
+  }
+  .vfh-dishes .vfh-dishes-jump { gap: 0 3px; }
+  .vfh-dishes .vfh-dishes-jump__label {
+    font-size: 12px;
+    padding-right: 2px;
+  }
+  .vfh-dishes .vfh-dishes-jump a {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .vfh-dishes .vfh-dishes-card .vfh-dishes-card__art { aspect-ratio: 1.05; }
+  .vfh-dishes .vfh-dishes-card__body { padding: 9px 0 0; }
+  .vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action { font-size: 13px; }
+  body.post-type-archive-vfh_dish .vfh-footer__links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 8px;
+  }
+  body.post-type-archive-vfh_dish .vfh-footer__links a {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 350px) {
+  .vfh-dishes .vfh-dishes-card .vfh-dishes-card__art { aspect-ratio: 1.45; }
+  .vfh-dishes .vfh-dishes-jump__label {
+    flex-basis: 100%;
+    padding-top: 4px;
+  }
+  body.post-type-archive-vfh_dish .vfh-footer__links { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* R17.12 — compact mobile controls and consistent editorial rhythm. */
+.vfh-dishes .vfh-dishes-toolbar__region-short,
+.vfh-dishes .vfh-dishes-jump__short { display: none; }
+.vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region span {
+  min-height: 0; padding: 0; color: inherit; background: transparent;
+  font: inherit; line-height: inherit; border-radius: 0; overflow-wrap: normal;
+}
+.vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region .vfh-dishes-toolbar__region-full { display: inline; }
+.vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region .vfh-dishes-toolbar__region-short { display: none; }
+.vfh-dishes .vfh-dishes-card__body { gap: 4px; }
+.vfh-dishes .vfh-dishes-card h4 { margin: 0; }
+.vfh-dishes .vfh-dishes-card__original { margin: 0; }
+.vfh-dishes .vfh-dishes-card.is-published .vfh-dishes-card__action {
+  margin-top: 5px; padding: 0; min-height: 0; line-height: 1.5;
+}
+@media (max-width: 760px) {
+  .vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+  /* Visually shorten VI labels while preserving the full native accessible name. */
+  .vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region .vfh-dishes-toolbar__region-full {
+    position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .vfh-dishes .vfh-dishes-toolbar button.vfh-dishes-toolbar__region .vfh-dishes-toolbar__region-short { display: inline; }
+  .vfh-dishes .vfh-dishes-jump {
+    width: 100%;
+    gap: 0 4px;
+    flex-wrap: nowrap;
+  }
+  .vfh-dishes .vfh-dishes-jump__label {
+    flex: 0 0 auto;
+    padding: 0 4px 0 0;
+  }
+  .vfh-dishes .vfh-dishes-jump__full { display: none; }
+  .vfh-dishes .vfh-dishes-jump__short { display: inline; }
+  .vfh-dishes .vfh-dishes-jump a {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding-inline: 3px;
+  }
+  .vfh-dishes .vfh-dishes-hero__plate--north {
+    left: 3%;
+    top: 0;
+    width: 53%;
+    height: 67%;
+  }
+  .vfh-dishes .vfh-dishes-hero__plate--south {
+    left: 0;
+    bottom: 0;
+    width: 49%;
+    height: 58%;
+  }
+  .vfh-dishes .vfh-dishes-hero__plate--central {
+    right: 0;
+    top: 4%;
+    width: 65%;
+    height: 96%;
+  }
+  .vfh-dishes .vfh-dishes-card__body { gap: 4px; }
+}
+@media (max-width: 350px) {
+  .vfh-dishes .vfh-dishes-jump a { font-size: 11px; }
+}
+
+/* R17.17E.2 — establish mobile disclosure before lazy image discovery.
+ * Without the head bootstrap, every card remains visible and usable. */
+@media (max-width: 760px) {
+  html[data-vfh-dish-layout-pending] .vfh-dishes-grid[data-vfh-mobile-disclosure="true"] > .vfh-dishes-card:nth-child(n+5) { display: none !important; }
+}

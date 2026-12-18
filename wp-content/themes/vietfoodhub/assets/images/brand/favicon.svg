@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="VietFoodHub favicon">
+<title>VietFoodHub favicon</title>
+<circle cx="64" cy="64" r="50" fill="#29221E" stroke="#AC523A" stroke-width="5"/>
+<path d="M31 57C43 38 60 37 76 45L84 50C67 50 49 57 31 65Z" fill="#344C38" stroke="#59705B" stroke-width=".9"/>
+<path d="M30 70C46 60 65 54 83 54C91 54 96 57 99 60L98 67C80 61 57 72 38 80Z" fill="#D4A352"/>
+<path d="M43 81C63 72 83 70 100 76L99 82C84 77 66 86 52 90Z" fill="#E0B56F"/>
+<path d="M30 85C49 89 81 90 102 84C98 98 87 106 75 108L53 108C39 105 33 98 30 85Z" fill="#F6F0E5"/>
+<path d="M52 109H78L76 112H54Z" fill="#D4A352"/>
+</svg>

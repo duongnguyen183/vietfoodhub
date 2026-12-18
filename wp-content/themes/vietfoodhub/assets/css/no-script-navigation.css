@@ -1,0 +1,24 @@
+/* Navigation fallback loaded only when JavaScript is disabled. */
+@media (max-width: 700px) {
+  body .site-header, body.vfh-atlas-body .site-header,
+  body.admin-bar .site-header, body.admin-bar.vfh-atlas-body .site-header {
+    position: relative; top: auto;
+  }
+  body .site-header .nav-shell, body.vfh-atlas-body .site-header .nav-shell,
+  body .site-header.is-scrolled .nav-shell, body.vfh-atlas-body .site-header.is-scrolled .nav-shell {
+    flex-wrap: wrap; height: auto; min-height: 63px; padding-block: 8px;
+  }
+  body .site-header .mobile-menu-toggle { display: none !important; }
+  body .site-header .main-nav, body.vfh-atlas-body .site-header .main-nav {
+    display: flex !important; position: static; flex: 0 0 100%;
+    width: 100%; margin: 0; padding: 6px 0 12px;
+    background: transparent; border: 0; border-top: 1px solid #594638;
+    border-radius: 0; box-shadow: none; max-height: none; overflow: visible;
+  }
+}
+@media (max-width: 700px) {
+  body .vfh-dishes, body.admin-bar .vfh-dishes { --vfh-dish-sticky-top: 0px; }
+}
+@media (min-width: 601px) and (max-width: 700px) {
+  body.admin-bar .vfh-dishes { --vfh-dish-sticky-top: 46px; }
+}

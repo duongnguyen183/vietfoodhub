@@ -1,0 +1,1005 @@
+/* Recipe detail layout, typography and cooking controls. */
+@media (min-width:701px) {
+body.single-vfh_recipe .site-header {
+  background:#211713;
+  border-bottom:1px solid #5b4037;
+  padding-top:0
+}
+body.single-vfh_recipe .site-header.is-scrolled{padding-top:0}
+body.single-vfh_recipe .site-header .nav-shell {
+  min-height:72px;
+  padding-block:10px;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent
+}
+body.single-vfh_recipe .site-header .main-nav,body.single-vfh_recipe .site-header .main-nav a{color:#f3e8d9}
+}
+.vfh-recipe{--vr-espresso:#29221e;--vr-ink:#30251f;--vr-terracotta:#ac523a;--vr-paper:#f9f5ec;--vr-ivory:#f6f0e5;--vr-rule:#d9cbb7;--vr-muted:#604c3d;--vr-serif:'Noto Serif',Georgia,serif;--vr-sans:'Noto Sans',Arial,sans-serif;background:var(--vr-paper);color:var(--vr-ink);font-family:var(--vr-sans);font-size:16px;line-height:1.7;overflow-wrap:break-word}
+.vfh-recipe *, .vfh-recipe *::before,.vfh-recipe *::after{box-sizing:border-box}
+.vfh-recipe :is(h1,h2,h3,h4) {
+  font-family:var(--vr-serif);
+  font-weight:550;
+  line-height:1.25;
+  letter-spacing:-.035em;
+  overflow-wrap:break-word
+}
+.vfh-recipe :is(button,input){font:inherit}
+.vfh-recipe a {
+  text-decoration:none;
+  color:inherit
+}
+.vfh-recipe :is(a,button,input,summary):focus-visible {
+  outline:3px solid #b65a3f;
+  outline-offset:4px
+}
+.vfh-recipe__shell {
+  width:min(var(--vfh-detail-width,1120px),calc(100% - 2 * var(--vfh-detail-gutter,40px)));
+  margin-inline:auto;
+  min-width:0
+}
+.vfh-recipe__hero {
+  background:radial-gradient(ellipse at 75% 45%,#503528 0,transparent 49%),linear-gradient(130deg,#30241e,#211814);
+  color:var(--vr-ivory);
+  overflow:hidden
+}
+.vfh-recipe__hero-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(28px,4vw,60px);
+  min-height:0
+}
+.vfh-recipe__hero-copy {
+  min-width:0;
+  padding-block:clamp(55px,6vw,86px)
+}
+.vfh-recipe__eyebrow,.vfh-recipe__section-kicker,.vfh-recipe__notes small,.vfh-recipe__dialog-head small,.vfh-recipe__story-kicker {
+  display:block;
+  font-size:12px;
+  line-height:1.6;
+  color:#e1ac85;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.1em
+}
+.vfh-recipe__back {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin-top:10px;
+  border-bottom:1px solid #a9785b;
+  color:#f3d8c4;
+  font-size:14px
+}
+.vfh-recipe__back:hover{color:#fff}
+.vfh-recipe__hero h1 {
+  margin:20px 0 17px;
+  font-size:clamp(44px,4.8vw,73px);
+  font-weight:600;
+  line-height:1.14;
+  letter-spacing:-.04em;
+  color:#f6f0e5;
+  max-width:100%;
+  text-wrap:balance
+}
+.vfh-recipe__hero .vfh-detail-title__primary{display:block}
+.vfh-recipe__hero .vfh-detail-title__subtitle {
+  display:block;
+  font-size:clamp(24px,2.8vw,39px);
+  font-weight:450;
+  font-style:italic;
+  letter-spacing:-.016em;
+  line-height:1.35;
+  margin-top:.18em;
+  color:#dfb09a
+}
+.vfh-recipe__intro {
+  color:#f0dacb;
+  font-size:16px;
+  line-height:1.72;
+  max-width:52ch;
+  margin:0 0 25px
+}
+.vfh-recipe__meta {
+  margin:18px 0 27px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px 22px;
+  padding:0
+}
+.vfh-recipe__meta div {
+  border-left:1px solid #ac7e65;
+  padding-left:12px;
+  min-width:75px
+}
+.vfh-recipe__meta dt {
+  color:#dfbda5;
+  font-size:13px;
+  margin:0;
+  line-height:1.4
+}
+.vfh-recipe__meta dd {
+  color:#fff8ed;
+  font-size:17px;
+  font-weight:750;
+  margin:3px 0 0;
+  font-variant-numeric:tabular-nums;
+  line-height:1.5
+}
+.vfh-recipe__actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center
+}
+.vfh-recipe__button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:48px;
+  padding:12px 21px;
+  border:1px solid transparent;
+  border-radius:4px;
+  font-size:14px;
+  font-weight:750;
+  cursor:pointer;
+  transition:background .2s,border-color .2s
+}
+.vfh-recipe__button--ivory {
+  background:var(--vr-ivory);
+  color:var(--vr-ink)
+}
+.vfh-recipe__button--outline {
+  border-color:#b99783;
+  background:transparent;
+  color:#fff1e4
+}
+.vfh-recipe__button--ivory:hover{background:#fff}
+.vfh-recipe__button--outline:hover{border-color:#fff}
+.vfh-recipe [data-open-cooking][hidden]{display:none}
+.vfh-recipe__hero-visual {
+  min-width:0;
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:350px;
+  aspect-ratio:1/1
+}
+.vfh-recipe__hero-photo {
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:auto;
+  max-height:440px;
+  object-fit:contain;
+  filter:drop-shadow(0 22px 24px #0006)
+}
+.vfh-recipe__hero-visual.has-editorial-photo .vfh-recipe__hero-photo {
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:8px;
+  filter:none;
+  box-shadow:0 24px 50px #0005
+}
+.vfh-recipe__editor-content {
+  margin-top:34px;
+  font-size:16px;
+  line-height:1.8;
+  color:#504035;
+  max-width:68ch
+}
+.vfh-recipe__editor-content :is(p,ul,ol){margin:0 0 1.3em}
+.vfh-recipe__editor-content :is(h2,h3){margin:1.5em 0 .6em}
+.vfh-recipe__body{padding-block:clamp(45px,6vw,78px)}
+.vfh-recipe__section-kicker {
+  color:#8b3c28;
+  margin:0 0 19px;
+  font-size:12px
+}
+.vfh-recipe__columns {
+  display:grid;
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  gap:clamp(24px,4vw,62px);
+  align-items:start
+}
+.vfh-recipe__ingredients {
+  min-width:0;
+  background:#fffaf2;
+  border:1px solid var(--vr-rule);
+  border-radius:10px;
+  padding:clamp(19px,2.4vw,30px);
+  position:sticky;
+  top:92px
+}
+.vfh-recipe__panel-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--vr-rule);
+  min-height:63px
+}
+.vfh-recipe__panel-heading h2 {
+  font-size:clamp(27px,2.6vw,37px);
+  margin:0
+}
+.vfh-recipe__portion-wrap {
+  display:grid;
+  gap:6px;
+  justify-items:center
+}
+.vfh-recipe__portion-label {
+  font-size:13px;
+  font-weight:650;
+  color:#624a3b
+}
+.vfh-recipe__portion {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:3px;
+  border:1px solid #d4bfac;
+  border-radius:30px;
+  background:#fffaf2
+}
+.vfh-recipe__portion[hidden]{display:none}
+.vfh-recipe__portion button {
+  height:44px;
+  width:44px;
+  border:0;
+  border-radius:50%;
+  background:#f0e5d7;
+  color:#32251c;
+  cursor:pointer;
+  font-size:20px;
+  font-weight:600
+}
+.vfh-recipe__portion button:disabled {
+  opacity:.4;
+  cursor:not-allowed
+}
+.vfh-recipe__portion output {
+  min-width:24px;
+  text-align:center;
+  font-size:16px;
+  font-weight:750;
+  font-variant-numeric:tabular-nums
+}
+.vfh-recipe__ingredient-list {
+  list-style:none;
+  padding:0;
+  margin:12px 0 0
+}
+.vfh-recipe__ingredient-list li {
+  margin:0;
+  border-bottom:1px solid #e5dacc
+}
+.vfh-recipe__ingredient-list label {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:52px;
+  padding:10px 0;
+  cursor:pointer;
+  line-height:1.6
+}
+.vfh-recipe__ingredient-list input {
+  width:22px;
+  height:22px;
+  flex:none;
+  margin:0;
+  accent-color:#344c38
+}
+.vfh-recipe__ingredient-list span {
+  font-size:16px;
+  color:#48392f;
+  transition:opacity .18s
+}
+.vfh-recipe__ingredient-list input:checked+span {
+  opacity:.58;
+  text-decoration:line-through;
+  text-decoration-thickness:1px
+}
+.vfh-recipe__progress {
+  margin:18px 0 0;
+  font-size:14px;
+  color:#5b473a
+}
+.vfh-recipe__hint {
+  font-size:14px;
+  color:#604c3e;
+  line-height:1.6;
+  margin:13px 0 0
+}
+.vfh-recipe__empty {
+  font-size:16px;
+  color:#604b3d;
+  margin-top:20px
+}
+.vfh-recipe__step-list {
+  padding:0;
+  margin:0;
+  list-style:none;
+  counter-reset:vfh-method
+}
+.vfh-recipe__step-list li {
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr);
+  gap:15px;
+  align-items:baseline;
+  padding:20px 0;
+  border-bottom:1px solid var(--vr-rule);
+  transition:background .2s,border-color .2s
+}
+.vfh-recipe__step-list li.is-current{border-color:#b46c51}
+.vfh-recipe__step-number {
+  font:italic 29px/1.4 var(--vr-serif);
+  color:#94432d;
+  white-space:nowrap
+}
+.vfh-recipe__step-list p {
+  font-size:16px;
+  line-height:1.75;
+  color:#4a3b32;
+  margin:0
+}
+.vfh-recipe__notes {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));
+  gap:18px;
+  padding-bottom:clamp(48px,6vw,72px)
+}
+.vfh-recipe__notes aside {
+  border-top:2px solid #9e4b32;
+  padding:24px 25px;
+  background:#f0e5d7;
+  border-radius:0 0 8px 8px
+}
+.vfh-recipe__notes small{color:#87402e}
+.vfh-recipe__notes p {
+  margin:12px 0 0;
+  font-size:16px;
+  line-height:1.7;
+  color:#4d3b30
+}
+.vfh-recipe__ending {
+  background:#2a211c;
+  color:#fff3e7;
+  padding:clamp(44px,6vw,70px) 0
+}
+.vfh-recipe__story-card {
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  gap:32px;
+  align-items:center;
+  max-width:840px;
+  border:1px solid #765244;
+  background:#392b24;
+  padding:20px;
+  border-radius:12px;
+  transition:background .2s
+}
+.vfh-recipe__story-card:hover{background:#473328}
+.vfh-recipe__story-image {
+  display:grid;
+  place-items:center;
+  aspect-ratio:1/1;
+  min-width:0;
+  background:#49352b;
+  border-radius:8px;
+  overflow:hidden
+}
+.vfh-recipe__story-image img {
+  width:92%;
+  height:92%;
+  max-height:220px;
+  object-fit:contain
+}
+.vfh-recipe__story-copy {
+  display:grid;
+  gap:10px
+}
+.vfh-recipe__story-title {
+  font:600 clamp(24px,2.4vw,34px)/1.25 var(--vr-serif);
+  color:#fff4e6
+}
+.vfh-recipe__story-excerpt {
+  font-size:15px;
+  color:#e2cdbd;
+  line-height:1.7
+}
+.vfh-recipe__story-action {
+  font-size:14px;
+  font-weight:750;
+  color:#ffd0b4
+}
+.vfh-recipe__dialog {
+  width:min(670px,calc(100vw - 24px));
+  max-height:min(90dvh,850px);
+  border:0;
+  border-radius:12px;
+  padding:0;
+  color:#30251f;
+  background:#f9f4ea;
+  box-shadow:0 38px 95px #0007
+}
+.vfh-recipe__dialog::backdrop{background:rgba(20,13,11,.79)}
+.vfh-recipe__dialog-inner {
+  padding:clamp(19px,3vw,32px);
+  display:flex;
+  min-height:min(460px,80dvh);
+  flex-direction:column;
+  max-height:90dvh
+}
+.vfh-recipe__dialog-head {
+  display:flex;
+  align-items:start;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid var(--vr-rule);
+  padding-bottom:18px
+}
+.vfh-recipe__dialog-head small{color:#8f402c}
+.vfh-recipe__dialog-head h2 {
+  font-size:clamp(20px,2.8vw,29px);
+  line-height:1.35;
+  margin:5px 0 0
+}
+.vfh-recipe__dialog-head button {
+  font-size:27px;
+  line-height:1;
+  flex:none;
+  width:44px;
+  height:44px;
+  background:transparent;
+  border:0;
+  cursor:pointer
+}
+.vfh-recipe__cook-track {
+  height:4px;
+  margin:22px 0 0;
+  background:#e6d8c7;
+  border-radius:99px;
+  overflow:hidden
+}
+.vfh-recipe__cook-track span {
+  display:block;
+  height:100%;
+  width:0;
+  background:#ac523a;
+  transition:width .2s
+}
+.vfh-recipe__dialog-content {
+  padding:30px 0;
+  flex:1;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center
+}
+.vfh-recipe__dialog-content [data-cook-index] {
+  font-size:14px;
+  color:#8d3d28;
+  letter-spacing:.07em;
+  font-weight:750;
+  margin:0
+}
+.vfh-recipe__dialog-content [data-cook-text] {
+  font-size:clamp(18px,2.2vw,23px);
+  line-height:1.7;
+  color:#392b22;
+  white-space:pre-line;
+  margin:20px 0 0
+}
+.vfh-recipe__dialog-actions {
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  padding-top:18px;
+  border-top:1px solid var(--vr-rule)
+}
+.vfh-recipe__dialog-actions button {
+  padding:12px 20px;
+  min-height:44px;
+  border:1px solid #534033;
+  background:transparent;
+  color:#30251f;
+  cursor:pointer;
+  font-size:14px
+}
+.vfh-recipe__dialog-actions button[data-cook-next] {
+  background:#96462f;
+  color:#fff;
+  border-color:#96462f
+}
+.vfh-recipe__dialog-actions button:disabled {
+  opacity:.4;
+  cursor:default
+}
+.vfh-recipe :is(#recipe-ingredients,#recipe-method){scroll-margin-top:115px}
+body.admin-bar .vfh-recipe :is(#recipe-ingredients,#recipe-method){scroll-margin-top:150px}
+@media(max-width:1024px){.vfh-recipe__hero-grid{gap:30px}.vfh-recipe__columns{gap:28px}.vfh-recipe__meta{gap:12px}.vfh-recipe__hero h1{font-size:clamp(42px,5.2vw,64px)}}
+@media(max-width:760px){
+ .vfh-recipe__hero-grid {
+   grid-template-columns:minmax(0,1fr);
+   gap:0;
+   padding-block:35px
+ }
+ .vfh-recipe__hero-copy {
+   padding:0;
+   order:1
+ }
+ .vfh-recipe__hero-visual {
+   order:2;
+   min-height:0;
+   max-width:440px;
+   width:100%;
+   aspect-ratio:4/3;
+   margin:22px auto 0
+ }
+ .vfh-recipe__hero-photo{max-height:330px}
+ .vfh-recipe__hero h1 {
+   font-size:clamp(40px,9vw,60px);
+   margin:15px 0
+ }
+ .vfh-recipe__hero .vfh-detail-title__subtitle{font-size:clamp(23px,5.6vw,34px)}
+ .vfh-recipe__columns {
+   grid-template-columns:1fr;
+   gap:42px
+ }
+ .vfh-recipe__ingredients{position:static}
+ .vfh-recipe__story-card {
+   grid-template-columns:140px minmax(0,1fr);
+   gap:18px
+ }
+ .vfh-recipe__meta{gap:12px 14px}
+ .vfh-recipe__body{padding-block:48px}
+}
+@media(max-width:480px){
+ .vfh-recipe__panel-heading {
+   align-items:flex-start;
+   flex-direction:column;
+   gap:12px
+ }
+ .vfh-recipe__portion-wrap{justify-items:start}
+ .vfh-recipe__portion{max-width:100%}
+ .vfh-recipe__story-card{grid-template-columns:1fr}
+ .vfh-recipe__story-image {
+   width:min(100%,220px);
+   aspect-ratio:4/3
+ }
+ .vfh-recipe__story-image img{max-height:170px}
+ .vfh-recipe__step-list li {
+   grid-template-columns:39px minmax(0,1fr);
+   gap:12px
+ }
+ .vfh-recipe__actions{gap:9px}
+ .vfh-recipe__button{padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){.vfh-recipe *,.vfh-recipe *::before,.vfh-recipe *::after{animation:none;transition:none;scroll-behavior:auto}.vfh-recipe__cook-track span{transition:none}}
+
+/* R17 — keep cutouts entirely in their reserved stage; no decorative halo. */
+.vfh-recipe__hero-visual {
+  position:relative;
+  min-height:0;
+  min-width:0;
+  width:100%;
+  aspect-ratio:1/1;
+  align-self:center;
+  justify-self:center;
+  overflow:hidden
+}
+.vfh-recipe__hero-visual.has-editorial-photo {
+  aspect-ratio:4/3;
+  border-radius:8px
+}
+.vfh-recipe__hero-visual .vfh-recipe__hero-photo {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+  filter:none;
+  display:block
+}
+.vfh-recipe__hero-visual.has-editorial-photo .vfh-recipe__hero-photo {
+  object-fit:cover;
+  box-shadow:none
+}
+.vfh-recipe__meta{--vfh-fact-rule:#765244}
+.vfh-recipe .vfh-recipe__actions {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));
+  gap:10px;
+  max-width:420px;
+  align-items:stretch
+}
+.vfh-recipe .vfh-recipe__actions .vfh-recipe__button {
+  min-width:0;
+  min-height:48px;
+  padding:10px 12px;
+  gap:6px;
+  border-radius:5px;
+  font:700 14px/1.4 var(--vr-sans);
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:normal
+}
+.vfh-recipe .vfh-recipe__actions [data-open-cooking][hidden]{display:none}
+.vfh-recipe__step-list li {
+  grid-template-columns:36px minmax(0,1fr);
+  gap:12px;
+  align-items:start;
+  padding:18px 0
+}
+.vfh-recipe__step-number {
+  font:600 23px/28px var(--vr-serif);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:0
+}
+.vfh-recipe__step-list p{line-height:28px}
+.vfh-recipe__story-card {
+  width:100%;
+  max-width:none;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);
+  gap:clamp(22px,4vw,48px);
+  padding:clamp(18px,3vw,30px);
+  border-color:#705345;
+  background:#352820;
+  border-radius:14px
+}
+.vfh-recipe__story-image {
+  position:relative;
+  width:100%;
+  max-width:340px;
+  aspect-ratio:4/3;
+  min-width:0;
+  justify-self:center;
+  background:transparent;
+  overflow:hidden
+}
+.vfh-recipe__story-image img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center;
+  display:block
+}
+.vfh-recipe__story-copy {
+  min-width:0;
+  gap:9px
+}
+.vfh-recipe__story-copy:only-child{grid-column:1/-1}
+.vfh-recipe__story-action {
+  text-decoration:underline;
+  text-underline-offset:4px
+}
+@media(max-width:760px){
+ .vfh-recipe__hero-visual {
+   max-width:440px;
+   margin:18px auto 0
+ }
+ .vfh-recipe__story-card {
+   grid-template-columns:minmax(0,1fr);
+   gap:16px
+ }
+ .vfh-recipe__story-image {
+   max-width:420px;
+   aspect-ratio:1/1
+ }
+}
+
+/* R17: compact facts; preserve localized dt/dd and serving output hook. */
+.vfh-recipe__meta {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 16px;
+  padding:0;
+  margin:20px 0 24px
+}
+.vfh-recipe__meta>div {
+  min-width:0;
+  border-left:0;
+  padding:8px 0;
+  display:grid;
+  align-content:start;
+  gap:4px;
+  border-bottom:1px solid var(--vfh-fact-rule)
+}
+.vfh-recipe__meta dt {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  line-height:1.4;
+  margin:0;
+  font-weight:600
+}
+.vfh-recipe__meta dt::before {
+  content:"";
+  display:block;
+  width:18px;
+  height:18px;
+  flex:none;
+  background:currentColor;
+  -webkit-mask:var(--vfh-fact-icon) center/contain no-repeat;
+  mask:var(--vfh-fact-icon) center/contain no-repeat
+}
+.vfh-recipe__meta dd {
+  margin:0;
+  font-size:15px;
+  line-height:1.45;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:normal
+}
+@media(min-width:1100px){.vfh-recipe__meta{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.vfh-recipe__meta .vfh-detail-fact--prep{--vfh-fact-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2017%2017%203l4%204L7%2021H3zM12%208l4%204%22%2F%3E%3C%2Fsvg%3E")}
+.vfh-recipe__meta .vfh-detail-fact--cook{--vfh-fact-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022c-4.4%200-7-3-7-7%200-3%202-5%204-7%200%203%202%203%202%203%202-3%202-6%201-9%205%203%208%208%208%2013%200%204-3.5%207-8%207z%22%2F%3E%3C%2Fsvg%3E")}
+.vfh-recipe__meta .vfh-detail-fact--total{--vfh-fact-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3C%2Fsvg%3E")}
+.vfh-recipe__meta .vfh-detail-fact--servings{--vfh-fact-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M5%2021v-3a7%207%200%200%201%2014%200v3%22%2F%3E%3C%2Fsvg%3E")}
+
+/* R17.16 — practical cooking workspace; all selectors are detail-only. */
+.vfh-recipe__hero-copy{padding-block:clamp(36px,4.5vw,64px)}
+.vfh-recipe__hero-visual {
+  max-width:520px;
+  aspect-ratio:4/3
+}
+.vfh-recipe__back {
+  gap:6px;
+  margin-top:4px;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  border-bottom:0
+}
+.vfh-recipe__hero h1{margin:12px 0 14px}
+.vfh-recipe__hero .vfh-detail-title__subtitle{overflow-wrap:anywhere}
+.vfh-recipe__intro{margin-bottom:16px}
+.vfh-recipe__meta {
+  margin:12px 0 20px;
+  gap:8px 14px
+}
+.vfh-recipe__meta dt{font-size:13px}
+.vfh-recipe__meta dd {
+  font-size:16px;
+  overflow-wrap:anywhere
+}
+.vfh-recipe__body{padding-block:clamp(40px,5vw,66px)}
+.vfh-recipe__columns{gap:clamp(24px,4vw,56px)}
+.vfh-recipe__ingredients {
+  padding:clamp(16px,2.2vw,28px);
+  border-radius:8px
+}
+body.admin-bar .vfh-recipe__ingredients{top:124px}
+.vfh-recipe__ingredients .vfh-recipe__panel-heading {
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center
+}
+.vfh-recipe__portion-wrap{justify-items:center}
+.vfh-recipe__ingredient-list label {
+  min-height:48px;
+  gap:12px;
+  padding-block:10px
+}
+.vfh-recipe__ingredient-list input:checked+span {
+  opacity:1;
+  color:#526452;
+  text-decoration:line-through
+}
+.vfh-recipe__ingredient-list label:has(input:checked){background:#eaf0e7}
+.vfh-recipe__ingredient-list label:focus-within {
+  outline:2px solid #91432e;
+  outline-offset:2px
+}
+.vfh-recipe__progress {
+  margin-top:16px;
+  font-variant-numeric:tabular-nums;
+  color:#344c38
+}
+.vfh-recipe__ingredient-track {
+  display:block;
+  width:100%;
+  height:6px;
+  border:0;
+  border-radius:8px;
+  overflow:hidden;
+  appearance:none;
+  background:#e5dacc;
+  margin-top:8px;
+  accent-color:#344c38
+}
+.vfh-recipe__ingredient-track[hidden]{display:none}
+.vfh-recipe__ingredient-track::-webkit-progress-bar {
+  background:#e5dacc;
+  border-radius:8px
+}
+.vfh-recipe__ingredient-track::-webkit-progress-value {
+  background:#344c38;
+  border-radius:8px
+}
+.vfh-recipe__ingredient-track::-moz-progress-bar {
+  background:#344c38;
+  border-radius:8px
+}
+.vfh-recipe__step-list li {
+  padding-block:16px;
+  gap:12px;
+  grid-template-columns:36px minmax(0,1fr)
+}
+.vfh-recipe__step-list p {
+  font-size:16px;
+  line-height:28px
+}
+.vfh-recipe__notes aside {
+  border:0;
+  border-radius:8px;
+  padding:20px 22px;
+  background:#eee5d7
+}
+.vfh-recipe__notes small {
+  font-size:14px;
+  letter-spacing:0;
+  text-transform:none;
+  font-weight:700
+}
+.vfh-recipe__notes p{margin-top:8px}
+.vfh-recipe__ending{padding-block:clamp(36px,5vw,64px)}
+.vfh-recipe__story-card,.vfh-recipe__story-card:hover {
+  border:0;
+  border-radius:0;
+  background:transparent;
+  padding:0;
+  gap:clamp(20px,4vw,44px)
+}
+.vfh-recipe__story-card:hover .vfh-recipe__story-title {
+  text-decoration:underline;
+  text-underline-offset:4px
+}
+.vfh-recipe__story-image {
+  max-width:320px;
+  aspect-ratio:4/3
+}
+.vfh-recipe__story-copy{gap:7px}
+.vfh-recipe__story-excerpt{max-width:62ch}
+/* Long steps must start at the top of a scrollable flex region, not be clipped by centering. */
+.vfh-recipe__dialog-inner {
+  overflow-y:auto;
+  max-height:90dvh
+}
+.vfh-recipe__dialog-content {
+  min-height:0;
+  justify-content:safe center;
+  flex:1 1 auto
+}
+.vfh-recipe__dialog-head,.vfh-recipe__dialog-actions,.vfh-recipe__cook-track{flex-shrink:0}
+@media(max-width:760px){
+ .vfh-recipe__hero-grid {
+   padding-block:26px 24px;
+   gap:10px
+ }
+ .vfh-recipe__hero-copy{padding:0}
+ .vfh-recipe__hero-visual {
+   max-width:390px;
+   margin:0 auto;
+   aspect-ratio:4/3
+ }
+ .vfh-recipe__hero h1{font-size:clamp(34px,9vw,48px)}
+ .vfh-recipe__hero .vfh-detail-title__subtitle{font-size:clamp(22px,6vw,30px)}
+ .vfh-recipe__columns{gap:32px}
+ .vfh-recipe__ingredients .vfh-recipe__panel-heading {
+   flex-direction:row;
+   align-items:center;
+   justify-content:space-between
+ }
+ .vfh-recipe__ingredients .vfh-recipe__panel-heading h2{font-size:clamp(24px,6vw,30px)}
+ .vfh-recipe__portion-wrap{justify-items:center}
+ .vfh-recipe__portion {
+   gap:3px;
+   padding:2px
+ }
+ .vfh-recipe__story-card {
+   grid-template-columns:minmax(0, .75fr) minmax(0,1.25fr);
+   gap:16px
+ }
+ .vfh-recipe__story-image {
+   max-width:240px;
+   aspect-ratio:1/1
+ }
+ .vfh-recipe__story-kicker {
+   font-size:11px;
+   letter-spacing:.06em
+ }
+ .vfh-recipe__story-excerpt{font-size:14px}
+ .vfh-recipe__notes{padding-bottom:40px}
+}
+@media(max-width:420px){
+ .vfh-recipe__story-card {
+   grid-template-columns:1fr;
+   gap:12px
+ }
+ .vfh-recipe__story-image {
+   max-width:240px;
+   aspect-ratio:4/3
+ }
+}
+@media(max-width:360px){.vfh-recipe__dialog-actions{gap:8px}.vfh-recipe__dialog-actions button{padding-inline:10px;min-width:0;overflow-wrap:anywhere}.vfh-recipe__dialog-content{padding-block:16px}}
+
+/* R17.16.3 — let the desktop cutout use spare height beside the copy.
+ * The 4:3 spacer preserves the previous minimum row height; no fixed Hero
+ * height, scaling transform, clipping or extra request is introduced. */
+@media(min-width:761px){
+ .vfh-recipe__hero-visual {
+   align-self:stretch;
+   aspect-ratio:auto
+ }
+ .vfh-recipe__hero-visual::before {
+   content:"";
+   display:block;
+   width:100%;
+   aspect-ratio:4/3
+ }
+ .vfh-recipe__hero-visual .vfh-recipe__hero-photo {
+   height:auto;
+   aspect-ratio:8/7;
+   margin:auto;
+   max-height:100%
+ }
+ .vfh-recipe__hero-visual.has-editorial-photo .vfh-recipe__hero-photo {
+   height:100%;
+   aspect-ratio:auto
+ }
+}
+@media(max-width:760px){
+ .vfh-recipe__hero-grid {
+   padding-block:16px 7px;
+   gap:4px
+ }
+ .vfh-recipe__hero-visual{aspect-ratio:6/5}
+}
+.vfh-recipe__hero-visual.has-editorial-photo .vfh-recipe__hero-photo{object-fit:contain}
+/* The related image stays contained; larger frame and tighter section spacing. */
+.vfh-recipe__ending{padding-block:clamp(28px,4vw,52px)}
+.vfh-recipe__story-image {
+  max-width:340px;
+  aspect-ratio:8/7
+}
+@media(max-width:760px){
+ .vfh-recipe__story-image {
+   max-width:290px;
+   aspect-ratio:1/1
+ }
+ .vfh-recipe__story-card{gap:12px}
+}
+@media(max-width:420px){
+ .vfh-recipe__story-image {
+   max-width:260px;
+   aspect-ratio:6/5
+ }
+ .vfh-recipe__story-card{gap:8px}
+}
+
+/* R17.17E.2 — match the temporary italic subtitle's advance widths to Noto Serif.
+ * The loaded webfont, line height, responsive wrapping and long-title flow stay intact. */
+@font-face {
+ font-family:'VFH Recipe Italic Fallback';
+ src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT'),local('Liberation Serif Italic'),local('Tinos Italic');
+ font-style:italic;
+ font-weight:400 500;
+ size-adjust:114%;
+}
+@media(min-width:761px){
+ .vfh-recipe[data-language="en"] .vfh-recipe__hero .vfh-detail-title__subtitle{font-family:'Noto Serif','VFH Recipe Italic Fallback',Georgia,serif}
+}

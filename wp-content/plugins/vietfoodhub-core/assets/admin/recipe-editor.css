@@ -1,0 +1,204 @@
+/* VFH Recipe Editor v1.2.1. Scoped to SCF's Recipe field group; frontend and Dish untouched. */
+body.post-type-vfh_recipe #acf-group_vfh_recipe {
+  --vfh-ink: #29221e;
+  --vfh-accent: #ac523a;
+  --vfh-border: #e6dfd6;
+  --vfh-wash: #faf8f5;
+  color: var(--vfh-ink);
+  max-width: 100%;
+  border: 1px solid var(--vfh-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 16px rgba(41,34,30,.035);
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe > .inside {
+  margin: 0;
+  padding: 0;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field { box-sizing: border-box; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field > .acf-label label {
+  color: #48413b; font-size: 12px; font-weight: 600;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field .description { color: #756d65; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe input[type="text"],
+body.post-type-vfh_recipe #acf-group_vfh_recipe input[type="number"],
+body.post-type-vfh_recipe #acf-group_vfh_recipe textarea {
+  border: 1px solid #dcd6cf; border-radius: 6px; box-shadow: none;
+  min-height: 38px; font-size: 13px; color: #29221e;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe input:focus,
+body.post-type-vfh_recipe #acf-group_vfh_recipe textarea:focus {
+  border-color: var(--vfh-accent); box-shadow: 0 0 0 1px var(--vfh-accent);
+}
+/* ACF visual-only section messages: no extra explainer paragraphs. */
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ui_recipe_tab_essentials"],
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ui_recipe_tab_ingredients"],
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ui_recipe_tab_method"] {
+  clear: both; padding: 13px 20px; background: var(--vfh-wash);
+  border-top: 1px solid var(--vfh-border); border-bottom: 1px solid var(--vfh-border);
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key^="field_vfh_ui_recipe_tab_"] > .acf-label label {
+  font-size: 15px; font-weight: 700; color: var(--vfh-ink); letter-spacing: -.01em;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key^="field_vfh_ui_recipe_tab_"] > .acf-input:empty { display: none; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ui_recipe_tab_essentials"] .acf-input,
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ui_recipe_tab_ingredients"] .acf-input,
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ui_recipe_tab_method"] .acf-input { display:none; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ui_recipe_basics_help"] {
+  background: #fffdf3;
+  padding: 10px 20px;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ui_recipe_basics_help"] .acf-label { display:none; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .vfhc-recipe-issues {
+  margin: 0;
+  color: #6f4b1f;
+  font-size: 12px;
+}
+
+/* Compact Basics fields and native WP Dashicons, never emoji-only labels. */
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_prep"],
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_cook"],
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_servings"] { padding: 12px 20px; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_prep"] > .acf-label label::before,
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_cook"] > .acf-label label::before,
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_servings"] > .acf-label label::before {
+  font-family: dashicons; font-size: 16px; font-weight: normal; vertical-align: middle;
+  margin-right: 6px; color: var(--vfh-accent);
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_prep"] > .acf-label label::before { content: "\f469"; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_cook"] > .acf-label label::before { content: "\f469"; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_servings"] > .acf-label label::before { content: "\f307"; }
+
+/* Ingredient table-cards: core SCF repeater retains drag, reorder, delete, undo. */
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"],
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_steps"] { padding: 14px 20px 20px; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] > .acf-label,
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_steps"] > .acf-label { display: none; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-repeater .acf-row:not(.acf-clone) { background:#fff; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-repeater .acf-row-handle.order {
+  background: #faf8f5;
+  color:#756d65;
+  width:30px;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-repeater .acf-row:not(.acf-clone) > .acf-fields { background:#fff; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row:not(.acf-clone) > .acf-fields {
+  display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(78px,.7fr) minmax(82px,.75fr) minmax(0,1.6fr);
+  align-items: start; gap: 0; padding: 4px 6px;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field {
+  float: none !important; width: auto !important; min-width: 0; padding: 6px 7px; border: 0;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_ingredient_scalable"],
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_ingredient_item"] {
+  grid-column: 1 / -1; padding-top: 4px; padding-bottom: 4px;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_ingredient_scalable"] {
+  display: flex; align-items: center; gap: 8px;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_ingredient_scalable"] .acf-label {
+  order:2;
+  margin:0;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_ingredient_scalable"] .acf-label label {
+  font-size: 12px;
+  color:#62584f;
+  margin:0;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_ingredient_scalable"] .acf-input { order:1; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_ingredient_scalable"] .acf-input label {
+  font-size: 12px;
+  color:#62584f;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row:not(.vfhc-recipe-row-with-qty) > .acf-fields > .acf-field[data-key="field_vfh_ingredient_scalable"] { display:none; }
+/* Preserve the submitted SCF legacy subfield but remove the old editor UI.
+ * CSS-only hiding ensures repeater row IDs and hidden inputs are still saved. */
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_ingredient_item"] {
+  display: none !important;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-button,
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_steps"] .acf-button {
+  min-height:34px; border-radius:5px; background:var(--vfh-ink); border-color:var(--vfh-ink); color:white;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-button:hover,
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_steps"] .acf-button:hover { background:#40312b; }
+
+/* Cooking method: compact numbered cards with native ACF reorder controls. */
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_steps"] .acf-row:not(.acf-clone) > .acf-fields { padding:8px; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_steps"] .acf-field[data-key="field_vfh_step_instruction"] {
+  padding: 8px 10px;
+  border:0;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_steps"] .acf-field[data-key="field_vfh_step_instruction"] > .acf-label {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_steps"] textarea { min-height:72px; }
+
+/* Tips only where requested. */
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ui_recipe_tab_notes"] {
+  clear:both;
+  border-top: 1px solid var(--vfh-border);
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ui_recipe_tab_notes"] .acf-accordion-title {
+  background:var(--vfh-wash); color:var(--vfh-ink); padding:14px 20px; font-size:14px; font-weight:700;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe textarea { max-width:100%; }
+@media (max-width: 1100px) {
+  body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row:not(.acf-clone) > .acf-fields {
+    grid-template-columns: minmax(0, 1.6fr) minmax(70px,.55fr) minmax(70px,.55fr);
+  }
+  body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_recipe_ingredient_note"] { grid-column:1/-1; }
+}
+@media (max-width: 782px) {
+  body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_prep"],
+  body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_cook"],
+  body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_servings"] {
+    width:100% !important;
+    float:none !important;
+  }
+  body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row:not(.acf-clone) > .acf-fields {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  }
+  body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_ingredient_name"],
+  body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_recipe_ingredient_note"] { grid-column:1/-1; }
+  body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key^="field_vfh_ui_recipe_tab_"] { padding:12px 14px; }
+}
+
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row > .acf-fields > .acf-field[data-key="field_vfh_ingredient_scalable"] { padding: 0 7px 4px; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row .acf-input input { min-width:0; }
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row .acf-label { margin-bottom: 4px; }
+/* Preserve ACF keyboard controls and visible focus, including keyboard reorder/delete. */
+body.post-type-vfh_recipe #acf-group_vfh_recipe :is(button,a,input,textarea,select):focus-visible {
+  outline:2px solid #ac523a;
+  outline-offset:2px;
+}
+@media (max-width: 782px) {
+ body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_ingredients"] .acf-row:not(.acf-clone) > .acf-fields { padding: 5px; }
+}
+
+/* R9.1 — clear, searchable Dish relation. Native SCF Select2 keeps AJAX/search and keyboard support. */
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_related_dish"] {
+  clear: both; padding: 16px 20px; border-left: 3px solid var(--vfh-accent); background: #fffdfb;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_related_dish"] > .acf-label label {
+  font-size: 14px; color: var(--vfh-ink);
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_related_dish"] .acf-input .select2-container {
+  width: 100% !important; max-width: 100%;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_related_dish"] .acf-input .select2-selection {
+  min-height: 42px; display: flex; align-items: center; border-color: #c9b8a9; border-radius: 6px;
+}
+body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_related_dish"] .acf-input .description {
+  font-size: 12px; line-height: 1.55; color: #65554a;
+}
+@media (max-width: 782px) {
+  body.post-type-vfh_recipe #acf-group_vfh_recipe .acf-field[data-key="field_vfh_related_dish"] { padding: 14px; }
+}

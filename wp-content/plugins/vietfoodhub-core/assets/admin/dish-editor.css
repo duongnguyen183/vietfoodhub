@@ -1,0 +1,468 @@
+/* VietFoodHub Dish Editor v1.0 — scoped to its SCF group and edit screen. */
+body.post-type-vfh_dish #acf-group_vfh_dish {
+  --vfh-dish-ink:#29221e; --vfh-dish-accent:#ac523a;
+  --vfh-dish-line:#e4ddd5; --vfh-dish-wash:#faf8f5;
+  border:1px solid var(--vfh-dish-line); border-radius:10px; overflow:hidden;
+  box-shadow:0 4px 18px rgba(41,34,30,.035); color:var(--vfh-dish-ink);
+}
+body.post-type-vfh_dish #acf-group_vfh_dish > .inside {
+  padding:0;
+  margin:0;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field {box-sizing:border-box;}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field > .acf-label label {
+  font-size:12px;
+  font-weight:600;
+  color:#514840;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish input[type=text],
+body.post-type-vfh_dish #acf-group_vfh_dish input[type=url],
+body.post-type-vfh_dish #acf-group_vfh_dish input[type=number],
+body.post-type-vfh_dish #acf-group_vfh_dish textarea {
+  min-height:38px; border-radius:6px; border-color:#d8d1c9; box-shadow:none; font-size:13px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish input:focus,
+body.post-type-vfh_dish #acf-group_vfh_dish textarea:focus {
+  border-color:var(--vfh-dish-accent);
+  box-shadow:0 0 0 1px var(--vfh-dish-accent);
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ui_dish_section_details"],
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ui_dish_section_ingredients"] {
+  padding:14px 20px; border-top:1px solid var(--vfh-dish-line);
+  border-bottom:1px solid var(--vfh-dish-line); background:var(--vfh-dish-wash);
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key^="field_vfh_ui_dish_section_"] > .acf-label label {
+  font-size:15px;
+  font-weight:700;
+  color:var(--vfh-dish-ink);
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key^="field_vfh_ui_dish_section_"] .acf-input {display:none;}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ui_dish_context"] {
+  padding:12px 20px;
+  background:#fff;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ui_dish_context"] > .acf-label {display:none;}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-context {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:0;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-context > span {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:6px 9px;
+  font-size:12px;
+  color:#6b6158;
+  border-radius:5px;
+  background:#f5f2ee;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-context strong {
+  color:#342921;
+  margin-right:3px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-context .dashicons {
+  font-size:15px;
+  width:16px;
+  height:16px;
+  color:#ac523a;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_local_name"],
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_atlas_artwork"] {padding:13px 20px;}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_local_name"] > .acf-label label::before,
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_atlas_artwork"] > .acf-label label::before {
+  font-family:dashicons; font-weight:normal; color:#ac523a; margin-right:7px; font-size:16px; vertical-align:middle;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_local_name"] > .acf-label label::before {content:'\f464';}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_atlas_artwork"] > .acf-label label::before {content:'\f230';}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_atlas_artwork"] > .acf-input {max-width:600px;}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-atlas-preview {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  font-size:11px;
+  color:#74695e;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-atlas-art {
+  flex:0 0 72px;
+  width:72px;
+  height:72px;
+  border:1px solid #e4d9cd;
+  border-radius:50%;
+  background:#f1e8dc;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-atlas-img {
+  max-width:68px;
+  max-height:68px;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-atlas-label {line-height:1.4;}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_stories"] {padding:14px 20px 20px;}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_stories"] > .acf-label {display:none;}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-repeater .acf-row:not(.acf-clone) {background:white;}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-repeater .acf-row-handle.order {
+  background:#faf7f3;
+  color:#786d61;
+  width:30px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_stories"] .acf-row:not(.acf-clone) > .acf-fields {background:white;}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_stories"] .acf-row > .acf-fields > .acf-field {
+  float:none !important;
+  width:100% !important;
+  padding:10px 13px;
+  border-color:#f0e9e1;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_stories"] .acf-image-uploader img {
+  max-width:152px;
+  height:auto;
+  border-radius:8px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_stories"] .acf-button,
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_stories"] .button-primary {
+  border-radius:5px;
+  background:#29221e;
+  border-color:#29221e;
+  color:white;
+  min-height:34px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_stories"] .acf-row.vfhc-dish-missing-key {
+  outline:2px solid #d4a35f;
+  outline-offset:-2px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-row-issue {
+  color:#8a551f;
+  padding:6px 13px;
+  background:#fff9ee;
+  border-top:1px solid #f3e5cd;
+  font-size:12px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-count {
+  color:#6c6258;
+  font-size:12px;
+  margin:0 0 10px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-count.vfhc-dish-count-warning {
+  color:#a25c2e;
+  font-weight:700;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ui_dish_credits"],
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ui_dish_advanced"] {
+  border-top:1px solid #e6ded5;
+  background:#faf8f5;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-accordion-title {min-height:40px;}
+@media (min-width:860px) {
+  body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_stories"] .acf-row:not(.acf-clone) > .acf-fields {
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) 168px;
+    align-items:start;
+  }
+  body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_label"] {
+    grid-column:1;
+    grid-row:2;
+  }
+  body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_note"] {
+    grid-column:1;
+    grid-row:3;
+  }
+  body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_image"] {
+    grid-column:2;
+    grid-row:2 / span 2;
+    border-left:1px solid #f0e9e1;
+  }
+  body.post-type-vfh_dish #acf-group_vfh_dish .acf-row > .acf-fields > .acf-field[data-key^="field_vfh_ui_dish_ingredient_"] {grid-column:1 / -1;}
+}
+@media (max-width:700px) {
+  body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_atlas_artwork"] > .acf-input {grid-template-columns:1fr;}
+  body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_local_name"],
+  body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_atlas_artwork"],
+  body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ingredient_stories"] {padding:12px;}
+}
+
+/* v1.0.1: one short content check; hide legacy internal ID from normal editing. */
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-field[data-key="field_vfh_ui_dish_context"] {padding:12px 20px;}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-content-check {
+  display:flex;
+  gap:12px;
+  align-items:baseline;
+  flex-wrap:wrap;
+  font-size:12px;
+  line-height:1.5;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-check-title {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  color:#29221e;
+  white-space:nowrap;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-check-title .dashicons {
+  font-size:17px;
+  width:18px;
+  height:18px;
+  color:#447455;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-check-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px 12px;
+  padding:0;
+  margin:0;
+  list-style:none;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-check-list li {
+  margin:0;
+  color:#8e4a25;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-check-list li::before {
+  content:'!';
+  margin-right:5px;
+  font-weight:700;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-check-link {
+  background:none;
+  border:0;
+  padding:0;
+  color:#8e4a25;
+  cursor:pointer;
+  font:inherit;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  text-align:left;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-check-ok {
+  margin:0;
+  color:#447455;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish [data-key="field_vfh_ingredient_key"],
+body.post-type-vfh_dish #acf-group_vfh_dish [data-key="field_vfh_ui_dish_ingredient_advanced"],
+body.post-type-vfh_dish #acf-group_vfh_dish [data-key="field_vfh_ui_dish_ingredient_advanced_end"] {display:none !important;}
+/* v1.2 — exactly one Core-owned accessible accordion per ingredient.
+   The real SCF field elements stay in their native container and retain names,
+   IDs, validation, and repeater order; hidden inputs are never moved or erased. */
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-guide {
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  margin:0 0 14px;padding:13px 15px;border:1px solid #e9d9cb;
+  border-radius:7px;background:#faf7f2;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-guide-text strong {
+  display:block;
+  margin-bottom:3px;
+  font-size:13px;
+  color:#49372b;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-guide-text p {
+  margin:0;
+  color:#75675b;
+  font-size:12px;
+  line-height:1.55;
+  max-width:730px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-guide-actions {
+  display:flex;
+  gap:7px;
+  flex-shrink:0;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-guide-actions button {
+  cursor:pointer;
+  background:white;
+  color:#694e3d;
+  border:1px solid #dbcbbe;
+  padding:6px 10px;
+  border-radius:5px;
+  font-size:12px;
+  min-height:34px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-guide-actions button:focus-visible {
+  outline:2px solid #ac523a;
+  outline-offset:2px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-bar {
+  grid-column:1/-1;
+  grid-row:1;
+  min-width:0;
+  background:#faf8f5;
+  border-bottom:1px solid #eee4d9;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-toggle {
+  display:flex;align-items:center;gap:11px;width:100%;min-width:0;min-height:62px;
+  padding:9px 12px;text-align:left;cursor:pointer;background:transparent;
+  border:0;box-shadow:none;font:inherit;color:#29221e;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-toggle:hover {background:#f4eee7;}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-toggle:focus-visible {
+  outline:2px solid #ac523a;
+  outline-offset:-3px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-number {
+  font-variant-numeric:tabular-nums;
+  font-size:12px;
+  color:#ad775c;
+  flex:0 0 21px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-thumb {
+  flex:0 0 43px;
+  width:43px;
+  height:43px;
+  border-radius:7px;
+  background:#eee5da;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  color:#a25a3c;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-thumb:empty::before {content:'\f306';font-family:dashicons;font-size:18px;}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-thumb img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-meta {
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-name {
+  font-size:13px;
+  line-height:1.4;
+  font-weight:650;
+  color:#36291f;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-note {
+  font-size:11px;
+  color:#827468;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width:540px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-tags {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  min-width:0;
+  flex:0 1 35%;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-translation {
+  font-size:11px;
+  color:#9b6552;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-translation.is-matched {color:#4f785c;}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-image-state {
+  font-size:10px;
+  color:#8b7764;
+  white-space:nowrap;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-chevron {
+  flex:0 0 20px;
+  text-align:center;
+  font-size:19px;
+  color:#805d49;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-row.vfhc-dish-row-collapsed > .acf-fields > .acf-field,
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-row.vfhc-dish-row-collapsed > td.acf-fields > .acf-field,
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-row.vfhc-dish-row-collapsed > .acf-fields > .vfhc-dish-match,
+body.post-type-vfh_dish #acf-group_vfh_dish .acf-row.vfhc-dish-row-collapsed > td.acf-fields > .vfhc-dish-match {display:none!important;}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-match {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:5px 13px 12px;
+  padding:12px;
+  border:1px solid #e8e0d8;
+  border-radius:6px;
+  background:#faf8f5;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-match label {
+  flex:0 0 190px;
+  font-size:12px;
+  font-weight:600;
+  color:#574a40;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-match-select {
+  flex:1 1 250px;
+  max-width:100%;
+  min-width:130px;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-match-help {
+  flex:1 0 100%;
+  color:#87796e;
+  font-size:11px;
+  line-height:1.45;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-field-hint {
+  margin:3px 0 0;
+  font-size:11px;
+  color:#82786e;
+  font-weight:400;
+  line-height:1.4;
+}
+body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-add-disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+@media(max-width:860px){
+  body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-guide {
+    align-items:stretch;
+    flex-direction:column;
+  }
+  body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-guide-actions {flex-wrap:wrap;}
+  body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-tags {max-width:42%;}
+  body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-note {display:none;}
+  body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-match label {flex-basis:100%;}
+}
+@media(max-width:500px){
+  body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-toggle {
+    gap:7px;
+    padding:8px;
+    min-height:58px;
+  }
+  body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-thumb {
+    flex-basis:35px;
+    width:35px;
+    height:35px;
+  }
+  body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-tags {flex-basis:38%;}
+  body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-card-image-state {display:none;}
+  body.post-type-vfh_dish #acf-group_vfh_dish .vfhc-dish-match {
+    margin:5px 8px 10px;
+    padding:10px;
+  }
+}
+/* Clean architecture: one Media Library artwork field, no fixed R2 selector. */
+body.post-type-vfh_dish #acf-group_vfh_dish [data-key="field_vfh_atlas_artwork"] .acf-image-uploader img {
+  max-height:180px;
+  width:auto;
+  object-fit:contain;
+}
+
+.vfhc-dish-shared-art {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:10px 0 0!important;
+}
+.vfhc-dish-shared-thumb {
+  width:54px!important;
+  height:54px!important;
+  object-fit:contain;
+  background:#f8f4ee;
+  border-radius:7px;
+}
+

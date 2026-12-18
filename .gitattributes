@@ -1,0 +1,3 @@
+# Prevent checkout/staging EOL conversion of the frozen implementation.
+wp-content/themes/vietfoodhub/** -text
+wp-content/plugins/vietfoodhub-core/** -text
